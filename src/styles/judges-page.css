@@ -1,0 +1,75 @@
+.judges-hero {
+  position: relative;
+  min-height: 260px;
+  padding: 64px 20px 41px;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* Faint concentric rings behind the heading. */
+.judges-hero::before {
+  content: '';
+  position: absolute;
+  top: -425px;
+  left: calc(50% - 285px);
+  width: 570px;
+  height: 570px;
+  border: 1px solid rgba(215, 182, 109, 0.08);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 48px rgba(215, 182, 109, 0.02),
+    0 0 0 96px rgba(215, 182, 109, 0.02);
+}
+
+.judges-hero > * {
+  position: relative;
+}
+
+.judges-panels {
+  padding: 50px 0 68px;
+  background: var(--wine);
+}
+
+.judge-panel + .judge-panel {
+  margin-top: 51px;
+}
+
+.judge-panel h2 {
+  margin: 0 0 21px;
+  color: var(--gold);
+  font-family: var(--font-accent);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.judge-panel-number {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.judge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 560px) {
+  .judges-hero {
+    min-height: 225px;
+    padding-top: 53px;
+  }
+
+  .judges-panels {
+    padding: 36px 0 48px;
+  }
+
+  .judge-panel + .judge-panel {
+    margin-top: 40px;
+  }
+
+  .judge-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+}

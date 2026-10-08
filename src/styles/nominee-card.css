@@ -1,0 +1,79 @@
+/* Shared by the Graduates page grid and the home page carousel. */
+
+.nominee-card {
+  min-width: 0;
+}
+
+.nominee-portrait {
+  position: relative;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+  border: 1px solid rgba(215, 182, 109, 0.35);
+  background-color: var(--panel);
+  background-image: var(--hatch);
+}
+
+/* Soft shading from top-left to bottom-right. */
+.nominee-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.035),
+    transparent 45%,
+    rgba(0, 0, 0, 0.33)
+  );
+}
+
+.nominee-portrait .silhouette {
+  bottom: 32%;
+  left: 38.5%;
+  width: 23%;
+  height: 28%;
+  transition: transform 0.35s ease;
+}
+
+.nominee-card:hover .silhouette {
+  transform: translateY(-5px) scale(1.03);
+}
+
+.nominee-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 13px 0 3px;
+}
+
+.nominee-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nominee-caption h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.nominee-caption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.nominee-arrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 13px;
+  transition: transform 0.25s;
+}
+
+.nominee-card:hover .nominee-arrow {
+  transform: translate(2px, -2px);
+}

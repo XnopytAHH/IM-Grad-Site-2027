@@ -1,0 +1,133 @@
+.chair-message {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  gap: 90px;
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.chair-message-text {
+  max-width: 440px;
+}
+
+.chair-message h2 {
+  margin: 15px 0 20px;
+  font-family: var(--font-heading);
+  font-size: 53px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.chair-quote {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+}
+
+.chair-quote::before {
+  content: '“';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-style: italic;
+}
+
+.chair-quote p {
+  max-width: 420px;
+  color: var(--soft-text);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.chair-quote footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 23px;
+}
+
+.chair-author-name {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.chair-author-role {
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.chair-portrait {
+  margin: 0;
+}
+
+.chair-portrait-frame {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--hatch);
+}
+
+.chair-portrait-frame .silhouette {
+  bottom: 45%;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 55px;
+}
+
+.chair-portrait figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.chair-portrait-role {
+  color: var(--gold);
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.chair-portrait-name {
+  font-family: var(--font-accent);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .chair-message {
+    gap: 42px;
+    padding-top: 75px;
+    padding-bottom: 78px;
+  }
+
+  .chair-message h2 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .chair-message {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 34px;
+    padding-top: 65px;
+    padding-bottom: 75px;
+  }
+
+  .chair-message h2 {
+    font-size: 43px;
+  }
+
+  .chair-portrait-frame {
+    height: 245px;
+  }
+}

@@ -1,0 +1,210 @@
+.featured-nominees {
+  padding: 92px 0 70px;
+  background: #100d0e;
+}
+
+.featured-heading {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.featured-heading .eyebrow {
+  font-size: 7px;
+}
+
+.featured-heading h2 {
+  margin: 6px 0 0;
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 500;
+}
+
+/* Cards share one grid cell and rotate between positions: the current card is large in the
+   middle, its neighbours are smaller and dimmed, and the rest wait off-stage. */
+.featured-stage {
+  --slot-width: 38.4%;
+  --side-scale: 0.593;
+  --center-scale: 1.04;
+  --side-shift: 94%;
+  --side-tilt: 24deg;
+  display: grid;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow-x: clip;
+  perspective: 1200px;
+}
+
+.featured-slot {
+  --offset: 0;
+  --scale: var(--side-scale);
+  grid-area: 1 / 1;
+  justify-self: center;
+  align-self: center;
+  width: var(--slot-width);
+  opacity: 0.72;
+  transform: translateX(calc(var(--offset) * var(--side-shift)))
+    rotateY(calc(var(--offset) * var(--side-tilt) * -1)) scale(var(--scale));
+  transition:
+    transform 0.8s var(--ease-out),
+    opacity 0.8s;
+}
+
+.featured-slot[data-offset='-2'] {
+  --offset: -2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.featured-slot[data-offset='-1'] {
+  --offset: -1;
+}
+
+.featured-slot[data-offset='0'] {
+  --offset: 0;
+  --scale: var(--center-scale);
+  z-index: 1;
+  opacity: 1;
+}
+
+.featured-slot[data-offset='1'] {
+  --offset: 1;
+}
+
+.featured-slot[data-offset='2'] {
+  --offset: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.featured-slot .nominee-portrait {
+  aspect-ratio: 0.78;
+}
+
+.featured-slot .silhouette {
+  left: 32%;
+  width: 36%;
+}
+
+.featured-slot .nominee-caption {
+  padding-top: 17px;
+}
+
+.featured-slot .nominee-caption h3 {
+  font-size: 14px;
+}
+
+.featured-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin: 35px auto 0;
+}
+
+.carousel-arrow {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.carousel-arrow:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-dots button {
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #665247;
+  cursor: pointer;
+  transition:
+    width 0.25s,
+    background 0.25s;
+}
+
+.carousel-dots button.is-current {
+  width: 16px;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+.featured-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 34px auto 0;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.featured-link {
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 560px) {
+  .featured-nominees {
+    padding: 62px 0 48px;
+  }
+
+  .featured-heading {
+    margin-bottom: 18px;
+  }
+
+  .featured-heading h2 {
+    font-size: 41px;
+  }
+
+  .featured-stage {
+    --slot-width: 42%;
+    --side-scale: 0.525;
+    --center-scale: 1.03;
+    --side-shift: 84.5%;
+  }
+
+  .featured-slot .nominee-caption {
+    display: block;
+    padding-top: 9px;
+  }
+
+  .featured-slot .nominee-caption h3 {
+    font-size: 10px;
+  }
+
+  .featured-slot .nominee-caption p {
+    font-size: 6px;
+  }
+
+  .featured-slot .nominee-arrow {
+    display: none;
+  }
+  .featured-controls {
+    gap: 11px;
+    margin-top: 19px;
+  }
+
+  .featured-footer {
+    margin-top: 24px;
+    font-size: 7px;
+  }
+}

@@ -1,0 +1,66 @@
+.judge-card {
+  border: 1px solid rgba(215, 182, 109, 0.32);
+  background: #2a1215;
+  transition:
+    opacity 0.7s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.judge-card.is-visible:hover {
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+  transform: translateY(-5px);
+}
+
+.judge-portrait {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background-color: var(--panel);
+  background-image: var(--hatch);
+}
+
+.judge-portrait .silhouette {
+  bottom: 30%;
+  left: calc(50% - 23px);
+  width: 46px;
+  height: 65px;
+}
+
+/* Gold name plate under the portrait. */
+.judge-info {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--gold);
+  color: #211719;
+}
+
+.judge-info h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.judge-info p {
+  margin: 0;
+  color: #51402f;
+  font-size: 8px;
+}
+
+@media (max-width: 800px) {
+  .judge-portrait {
+    height: 220px;
+  }
+}
+
+@media (max-width: 560px) {
+  .judge-portrait {
+    height: 160px;
+  }
+
+  .judge-info p {
+    font-size: 7px;
+  }
+}

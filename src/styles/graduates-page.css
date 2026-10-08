@@ -1,0 +1,144 @@
+.graduates-hero {
+  padding: 69px 24px 0;
+  background: var(--ink);
+  text-align: center;
+}
+
+/* Wide placeholder for the class photo. */
+.class-photo {
+  position: relative;
+  width: min(100%, 1100px);
+  aspect-ratio: 2.55;
+  margin: 35px auto 0;
+  border: 1px solid rgba(215, 182, 109, 0.35);
+  background-color: var(--panel);
+  background-image: var(--hatch);
+}
+
+.class-photo::before {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(215, 182, 109, 0.12);
+}
+
+.class-photo-caption {
+  display: flex;
+  justify-content: space-between;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 14px 0 18px;
+}
+
+.class-photo-caption span:first-child {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.class-photo-caption span:last-child {
+  color: #9a8878;
+  font-size: 7px;
+  letter-spacing: 0.13em;
+}
+
+.graduates-list {
+  padding: 35px 0 75px;
+  background: var(--wine);
+}
+
+.class-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto 27px;
+  padding: 3px;
+  border: 1px solid rgba(215, 182, 109, 0.36);
+  border-radius: 22px;
+}
+
+.class-tab {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #b2a69a;
+  font-size: 8px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.class-tab:hover {
+  color: var(--gold);
+}
+
+.class-tab.is-selected {
+  background: var(--gold);
+  color: #201517;
+}
+
+.nominee-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px 17px;
+}
+
+.nominee-grid .nominee-portrait {
+  aspect-ratio: 0.77;
+}
+
+.nominee-grid .nominee-caption h3 {
+  font-size: 11px;
+}
+
+.nominee-grid .nominee-caption p {
+  font-size: 7px;
+}
+
+@media (max-width: 800px) {
+  .nominee-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .graduates-hero {
+    padding: 45px 20px 0;
+  }
+
+  .class-photo {
+    aspect-ratio: 1.5;
+    margin-top: 25px;
+  }
+
+  .class-photo-caption {
+    padding: 12px 0 14px;
+  }
+
+  .graduates-list {
+    padding: 25px 0 55px;
+  }
+
+  .class-tabs {
+    margin-bottom: 20px;
+  }
+
+  .class-tab {
+    padding: 7px 10px;
+  }
+
+  .nominee-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 12px;
+  }
+
+  .nominee-grid .nominee-portrait {
+    aspect-ratio: 0.75;
+  }
+}
