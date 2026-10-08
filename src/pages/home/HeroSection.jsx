@@ -1,15 +1,14 @@
 import { useState } from 'react';
-import ImagePlaceholder from '../../components/ImagePlaceholder';
 import PageLink from '../../components/PageLink';
+import Picture from '../../components/Picture';
+import { images } from '../../content/images';
 import { heroPreviewJudges } from '../../content/judges';
 import { siteInfo } from '../../content/siteInfo';
-import { scrollToVisit } from '../../utils/scrollToVisit';
 
 const SLIDE_COUNT = 2;
 
 export default function HeroSection({ goToPage }) {
   const [slideIndex, setSlideIndex] = useState(0);
-  const isShowSlide = slideIndex === 0;
 
   function showPreviousSlide() {
     setSlideIndex((slideIndex + SLIDE_COUNT - 1) % SLIDE_COUNT);
@@ -19,18 +18,21 @@ export default function HeroSection({ goToPage }) {
     setSlideIndex((slideIndex + 1) % SLIDE_COUNT);
   }
 
+  // `inert` keeps links on the off-screen slide out of the tab order.
+  function getSlideProps(index) {
+    return index === slideIndex ? {} : { inert: '', 'aria-hidden': true };
+  }
+
   return (
     <section className="hero">
-      <div className="hero-copy">
-        {isShowSlide ? (
-          <>
+      <div className="hero-track" style={{ transform: `translateX(-${slideIndex * 100}%)` }}>
+        <div className="hero-slide" {...getSlideProps(0)}>
+          <div className="hero-copy">
             <span className="eyebrow">
               {siteInfo.school} · {siteInfo.course}
             </span>
             <h1 className="hero-title">
-              IM Grad Show
-              <br />
-              <em>2027</em>
+              Immersive Media Grad Show <em>2027</em>
             </h1>
 
             <div className="hero-details">
@@ -55,16 +57,28 @@ export default function HeroSection({ goToPage }) {
             </div>
 
             <div className="hero-buttons">
-              <a href="#visit" className="button button-gold" onClick={scrollToVisit}>
-                Details <span aria-hidden="true">→</span>
-              </a>
+              <PageLink to="event" goToPage={goToPage} className="button button-gold">
+                Details
+              </PageLink>
               <PageLink to="graduates" goToPage={goToPage} className="button button-outline">
                 See the nominees
               </PageLink>
             </div>
-          </>
-        ) : (
-          <>
+          </div>
+
+          <div className="hero-visual">
+            <div className="hero-visual-frame">
+              <Picture src={images.heroKeyVisual} alt={siteInfo.showName} />
+            </div>
+            <div className="hero-badge">
+              <span>Class of</span>
+              <strong>’27</strong>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-slide" {...getSlideProps(1)}>
+          <div className="hero-copy">
             <span className="eyebrow">The panel</span>
             <h1 className="hero-title">
               Meet the
@@ -75,40 +89,27 @@ export default function HeroSection({ goToPage }) {
 
             <div className="hero-buttons">
               <PageLink to="judges" goToPage={goToPage} className="button button-gold">
-                See all <span aria-hidden="true">→</span>
+                See all
               </PageLink>
             </div>
-          </>
-        )}
-      </div>
-
-      <div className="hero-visual">
-        <div className="hero-visual-frame">
-          {isShowSlide ? (
-            <ImagePlaceholder label="Show key visual · 920 × 1080" />
-          ) : (
-            <div className="hero-judges">
-              {heroPreviewJudges.map((judge, index) => (
-                <div className="hero-judge" key={index}>
-                  <span className="hero-judge-icon" aria-hidden="true">
-                    ♙
-                  </span>
-                  <span className="hero-judge-caption">
-                    {judge.name}
-                    <small>{judge.specialism}</small>
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {isShowSlide && (
-          <div className="hero-badge">
-            <span>Class of</span>
-            <strong>’27</strong>
           </div>
-        )}
+
+          <div className="hero-visual">
+            <div className="hero-visual-frame">
+              <div className="hero-judges">
+                {heroPreviewJudges.map((judge, index) => (
+                  <div className="hero-judge" key={index}>
+                    <Picture src={images.heroJudges[index]} alt={judge.name} />
+                    <span className="hero-judge-caption">
+                      {judge.name}
+                      <small>{judge.specialism}</small>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="hero-controls">

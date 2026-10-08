@@ -1,0 +1,184 @@
+.graduate,
+.graduate-project {
+  margin-top: 64px;
+}
+
+.graduate-project-text {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  gap: 48px;
+  margin-top: 22px;
+}
+
+.graduate-project-text h2 {
+  margin: 10px 0 0;
+  font-family: var(--font-accent);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.graduate-project-text p {
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Photos and videos for one project */
+
+.media-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.media-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(215, 182, 109, 0.35);
+  background-color: var(--panel);
+  background-image: var(--hatch);
+}
+
+.media-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.media-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.media-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  object-fit: contain;
+}
+
+.media-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+}
+
+.graduate-missing {
+  background: var(--wine);
+}
+
+.graduate {
+  padding: 40px 0 80px;
+}
+
+.graduate-back {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: transform 0.2s;
+}
+
+.graduate-back:hover {
+  transform: translateX(-3px);
+}
+
+.graduate-profile {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  align-items: center;
+  gap: 72px;
+  margin-top: 28px;
+}
+
+.graduate-portrait {
+  position: relative;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+  border: 1px solid rgba(215, 182, 109, 0.35);
+  background-color: var(--panel);
+  background-image: var(--hatch);
+}
+
+.graduate-info h1 {
+  margin: 14px 0 22px;
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.graduate-info p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.graduate-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.graduate-missing {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.graduate-missing h1 {
+  margin: 14px 0 28px;
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .graduate-project-text {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .graduate-profile {
+    gap: 40px;
+  }
+
+  .graduate-info h1 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .graduate {
+    padding: 28px 0 56px;
+  }
+
+  .graduate-profile {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .graduate-portrait {
+    width: min(100%, 320px);
+    margin: 0 auto;
+  }
+
+  .graduate-info h1 {
+    font-size: 40px;
+  }
+
+  .graduate-project {
+    margin-top: 44px;
+  }
+}

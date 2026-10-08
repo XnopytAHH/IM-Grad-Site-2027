@@ -14,29 +14,15 @@
   border: 1px solid var(--gold);
   border-radius: 50%;
   color: var(--gold);
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.08em;
 }
 
-.site-logo-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
 .site-logo-name {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.025em;
-}
-
-.site-logo-text small {
-  color: var(--muted);
-  font-size: 7px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 /* Header */
@@ -63,7 +49,7 @@
 .site-header nav a {
   position: relative;
   color: var(--soft-text);
-  font-size: 8px;
+  font-size: 13px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   transition: color 0.2s;
@@ -99,9 +85,11 @@
 
 @media (max-width: 560px) {
   .site-header {
-    gap: 10px;
-    height: 64px;
-    padding: 0 18px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    height: auto;
+    min-height: 64px;
+    padding: 10px 18px 14px;
   }
 
   .site-logo {
@@ -114,11 +102,7 @@
   }
 
   .site-logo-name {
-    font-size: 9px;
-  }
-
-  .site-logo-text small {
-    font-size: 6px;
+    font-size: 14px;
   }
 
   .site-header nav {
@@ -126,7 +110,7 @@
   }
 
   .site-header nav a {
-    font-size: 6px;
+    font-size: 12px;
     letter-spacing: 0.04em;
   }
 

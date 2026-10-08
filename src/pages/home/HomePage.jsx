@@ -7,7 +7,7 @@ export default function HomePage({ goToPage }) {
     <main>
       <HeroSection goToPage={goToPage} />
       <ChairMessage />
-      <FeaturedNominees goToPage={goToPage} />
+      <FeaturedNominees />
     </main>
   );
 }

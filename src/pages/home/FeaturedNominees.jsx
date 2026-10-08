@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import NomineeCard from '../../components/NomineeCard';
-import PageLink from '../../components/PageLink';
 import Reveal from '../../components/Reveal';
 import { featuredProjects } from '../../content/featuredProjects';
 
@@ -8,7 +7,7 @@ function padNumber(number) {
   return String(number).padStart(2, '0');
 }
 
-export default function FeaturedNominees({ goToPage }) {
+export default function FeaturedNominees() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const projectCount = featuredProjects.length;
 
@@ -53,7 +52,7 @@ export default function FeaturedNominees({ goToPage }) {
                   eyebrow={`${padNumber(index + 1)} · ${project.category}`}
                   title={project.title}
                   subtitle={`${project.studentName} · ${project.classGroup}`}
-                  imageLabel="Featured project · 4:5"
+                  image={project.image}
                 />
               </div>
             );
@@ -62,7 +61,7 @@ export default function FeaturedNominees({ goToPage }) {
 
         <div className="featured-controls">
           <button className="carousel-arrow" aria-label="Previous project" onClick={showPrevious}>
-            ←
+            ‹
           </button>
           <div className="carousel-dots">
             {featuredProjects.map((project, index) => (
@@ -75,17 +74,8 @@ export default function FeaturedNominees({ goToPage }) {
             ))}
           </div>
           <button className="carousel-arrow" aria-label="Next project" onClick={showNext}>
-            →
+            ›
           </button>
-        </div>
-
-        <div className="featured-footer">
-          <span>
-            {padNumber(currentIndex + 1)} / {padNumber(projectCount)}
-          </span>
-          <PageLink to="graduates" goToPage={goToPage} className="featured-link">
-            View all nominees <span aria-hidden="true">↗</span>
-          </PageLink>
         </div>
       </div>
     </Reveal>

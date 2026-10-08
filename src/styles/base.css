@@ -24,7 +24,6 @@
     rgba(215, 182, 109, 0.035) 18px,
     transparent 19px 36px
   );
-  --silhouette-line: rgba(220, 210, 193, 0.43);
 }
 
 * {
@@ -96,7 +95,7 @@ h1 s {
 .eyebrow {
   display: block;
   color: var(--gold);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -109,14 +108,9 @@ h1 s {
   padding: 12px 16px;
   border: 0;
   border-radius: 20px;
-  font-size: 8px;
+  font-size: 13px;
   letter-spacing: 0.03em;
   cursor: pointer;
-}
-
-.button span {
-  margin-left: 11px;
-  font-size: 13px;
 }
 
 .button-gold {
@@ -144,65 +138,15 @@ h1 s {
   color: var(--gold);
 }
 
-/* Placeholder imagery */
-
-.image-placeholder {
+/* Photos fill their frame; the frame itself stays as an empty box until a photo exists. */
+.picture {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  color: #ddcfbb;
-  text-align: center;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-
-.image-placeholder-icon {
-  color: rgba(244, 238, 228, 0.63);
-  font-size: 21px;
-  line-height: 1;
-}
-
-.image-placeholder small {
-  color: #bdad9a;
-  font-size: 6px;
-  letter-spacing: 0.14em;
-  line-height: 1.7;
-  text-transform: uppercase;
-}
-
-.image-label {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  z-index: 1;
-  color: #d6c79f;
-  font-size: 7px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-/* Head-and-shoulders outline; each card positions and sizes its own. */
-.silhouette {
-  position: absolute;
-  border: 1px solid var(--silhouette-line);
-  border-radius: 48% 48% 8% 8%;
-}
-
-.silhouette::before {
-  content: '';
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 32%;
-  width: 36%;
-  aspect-ratio: 1;
-  border: 1px solid var(--silhouette-line);
-  border-radius: 50%;
-  background: var(--panel);
-}
-
 /* Centred heading block used at the top of the Graduates and Judges pages. */
 .page-intro {
   text-align: center;
@@ -219,7 +163,7 @@ h1 s {
 .page-intro p {
   margin: 0 auto;
   color: var(--soft-text);
-  font-size: 10px;
+  font-size: 15px;
 }
 
 @media (max-width: 800px) {
@@ -238,6 +182,6 @@ h1 s {
   }
 
   .page-intro p {
-    font-size: 9px;
+    font-size: 14px;
   }
 }

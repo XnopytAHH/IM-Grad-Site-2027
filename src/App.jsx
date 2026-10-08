@@ -1,42 +1,62 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
+import EventPage from './pages/EventPage';
+import GraduatePage from './pages/GraduatePage';
 import GraduatesPage from './pages/GraduatesPage';
 import HomePage from './pages/home/HomePage';
 import JudgesPage from './pages/JudgesPage';
 
 const pages = {
   home: HomePage,
+  event: EventPage,
   graduates: GraduatesPage,
+  graduate: GraduatePage,
   judges: JudgesPage,
 };
 
-function getPageFromUrl() {
-  const pageName = window.location.hash.replace('#', '');
-  return pageName in pages ? pageName : 'home';
+// The address looks like `#graduates` or `#graduate/IM01-03` (page name, then an optional id).
+function getRouteFromUrl() {
+  const [pageName, param] = window.location.hash.replace('#', '').split('/');
+  return pageName in pages ? { pageName, param } : { pageName: 'home' };
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromUrl);
+  const [route, setRoute] = useState(getRouteFromUrl);
   const [isAnnouncementVisible, setIsAnnouncementVisible] = useState(true);
 
-  function goToPage(pageName) {
-    setCurrentPage(pageName);
-    window.history.replaceState(null, '', `#${pageName}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  useEffect(() => {
+    function handleHashChange() {
+      setRoute(getRouteFromUrl());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // `path` is a page name, optionally followed by an id: `graduate/IM01-03`.
+  // Changing the hash adds a history entry, so the browser's back button works.
+  function goToPage(path) {
+    if (window.location.hash === `#${path}`) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.location.hash = path;
+    }
   }
 
-  const CurrentPage = pages[currentPage];
+  const CurrentPage = pages[route.pageName];
+  const highlightedPage = route.pageName === 'graduate' ? 'graduates' : route.pageName;
 
   return (
     <>
       {isAnnouncementVisible && (
-        <AnnouncementBar onDismiss={() => setIsAnnouncementVisible(false)} />
+        <AnnouncementBar goToPage={goToPage} onDismiss={() => setIsAnnouncementVisible(false)} />
       )}
-      <SiteHeader currentPage={currentPage} goToPage={goToPage} />
-      <CurrentPage goToPage={goToPage} />
-      <SiteFooter goToPage={goToPage} />
+      <SiteHeader currentPage={highlightedPage} goToPage={goToPage} />
+      <CurrentPage goToPage={goToPage} param={route.param} />
+      <SiteFooter />
     </>
   );
 }

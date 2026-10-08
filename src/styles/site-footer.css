@@ -3,48 +3,32 @@
   background: #0d0a0b;
 }
 
-.footer-main {
-  display: grid;
-  grid-template-columns: 1.4fr 0.7fr 1fr 0.9fr;
-  gap: 30px;
-  padding-top: 40px;
+.footer-top {
+  display: flex;
+  justify-content: center;
+  padding-top: 28px;
   padding-bottom: 14px;
 }
 
-.footer-about p {
-  max-width: 250px;
-  margin: 16px 0 0;
-  color: #9c9087;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-style: italic;
-  line-height: 1.7;
-}
-
-.footer-column {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding-top: 5px;
-  color: #b7aaa0;
-  font-size: 8px;
-}
-
-.footer-column .eyebrow {
-  margin-bottom: 3px;
-  font-size: 7px;
-}
-
-.footer-column a {
-  transition: color 0.2s;
-}
-
-.footer-column a:hover {
+.back-to-top {
+  padding: 8px 18px;
+  border: 1px solid rgba(215, 182, 109, 0.36);
+  border-radius: 20px;
   color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
 
-/* Large, very faint sign-off under the columns. */
+.back-to-top:hover {
+  background: var(--gold);
+  color: #201517;
+}
+
+/* Large, very faint sign-off. */
 .footer-wordmark {
   color: rgba(215, 182, 109, 0.14);
   font-family: var(--font-heading);
@@ -53,45 +37,22 @@
   letter-spacing: -0.04em;
   line-height: 1;
   padding-bottom: 14px;
+  text-align: center;
   white-space: nowrap;
 }
 
 .footer-bottom {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   padding-top: 15px;
   padding-bottom: 16px;
   border-top: 1px solid rgba(215, 182, 109, 0.13);
   color: #786e68;
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 0.07em;
 }
 
-.footer-bottom a {
-  color: var(--gold);
-}
-
-@media (max-width: 800px) {
-  .footer-main {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-
-  .footer-about {
-    grid-column: 1 / -1;
-  }
-}
-
 @media (max-width: 560px) {
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 15px;
-    padding-top: 31px;
-  }
-
-  .footer-about p {
-    margin-top: 9px;
-  }
-
   .footer-wordmark {
     font-size: 12.5vw;
   }
@@ -99,6 +60,6 @@
   .footer-bottom {
     flex-wrap: wrap;
     gap: 12px;
-    font-size: 6px;
+    font-size: 12px;
   }
 }

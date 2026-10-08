@@ -4,6 +4,10 @@
   min-width: 0;
 }
 
+.nominee-link {
+  display: block;
+}
+
 .nominee-portrait {
   position: relative;
   aspect-ratio: 0.78;
@@ -26,18 +30,6 @@
   );
 }
 
-.nominee-portrait .silhouette {
-  bottom: 32%;
-  left: 38.5%;
-  width: 23%;
-  height: 28%;
-  transition: transform 0.35s ease;
-}
-
-.nominee-card:hover .silhouette {
-  transform: translateY(-5px) scale(1.03);
-}
-
 .nominee-caption {
   display: flex;
   align-items: flex-start;
@@ -49,7 +41,7 @@
   display: block;
   margin-bottom: 6px;
   color: var(--gold);
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -57,23 +49,12 @@
 .nominee-caption h3 {
   margin: 0 0 5px;
   font-family: var(--font-accent);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .nominee-caption p {
   margin: 0;
   color: var(--muted);
-  font-size: 8px;
-}
-
-.nominee-arrow {
-  display: inline-block;
-  color: var(--gold);
   font-size: 13px;
-  transition: transform 0.25s;
-}
-
-.nominee-card:hover .nominee-arrow {
-  transform: translate(2px, -2px);
 }

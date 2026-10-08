@@ -22,15 +22,15 @@ export default function JudgesPage() {
         {judgePanels.map((panel) => (
           <Reveal key={panel.id} className="judge-panel section-wrap">
             <h2>
-              <span className="judge-panel-number">{panel.number}</span> {panel.title}{' '}
-              <em>Judges</em>
+              {panel.title} <em>Judges</em>
             </h2>
             <div className="judge-grid">
-              {panel.judges.map((judge, index) => (
+              {panel.judges.map((judge) => (
                 <JudgeCard
-                  key={`${panel.id}-${index}`}
+                  key={judge.name}
                   name={judge.name}
                   specialism={judge.specialism}
+                  image={judge.image}
                 />
               ))}
             </div>

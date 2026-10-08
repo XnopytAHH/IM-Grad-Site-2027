@@ -1,16 +1,10 @@
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: 0.94fr 1fr;
-  align-items: center;
-  gap: 72px;
-  min-height: 710px;
-  padding: 85px max(7.8vw, calc((100vw - 1200px) / 2)) 92px;
   overflow: hidden;
   background: radial-gradient(ellipse at 75% 48%, #5b1017 0, #4a0c12 49%, #380b10 100%);
 }
 
-/* Very faint diagonal lines over the burgundy background. */
+/* Faint diagonal lines over the burgundy background. */
 .hero::before {
   content: '';
   position: absolute;
@@ -25,6 +19,24 @@
   );
 }
 
+/* Slides sit side by side; the track slides left to bring the next one into view. */
+.hero-track {
+  display: flex;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.hero-slide {
+  position: relative;
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: 0.94fr 1fr;
+  align-items: center;
+  gap: 72px;
+  min-width: 0;
+  min-height: 710px;
+  padding: 85px max(7.8vw, calc((100vw - 1200px) / 2)) 92px;
+}
+
 /* Text column */
 
 .hero-copy {
@@ -35,7 +47,7 @@
 }
 
 .hero .eyebrow {
-  font-size: 8px;
+  font-size: 13px;
   letter-spacing: 0.15em;
 }
 
@@ -56,7 +68,7 @@
   max-width: 370px;
   margin-bottom: 24px;
   color: #e2d3c5;
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -72,7 +84,7 @@
   align-items: center;
   gap: 9px;
   color: #e9ddd0;
-  font-size: 8px;
+  font-size: 13px;
 }
 
 .hero-detail-icon {
@@ -83,7 +95,7 @@
   border: 1px solid rgba(215, 182, 109, 0.28);
   border-radius: 50%;
   color: var(--gold);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .hero-detail-text {
@@ -94,7 +106,7 @@
 
 .hero-detail-label {
   color: var(--gold);
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -128,6 +140,7 @@
   content: '';
   position: absolute;
   inset: 12px;
+  z-index: 1;
   background:
     linear-gradient(var(--gold), var(--gold)) left top / 26px 1px no-repeat,
     linear-gradient(var(--gold), var(--gold)) left top / 1px 26px no-repeat,
@@ -143,6 +156,8 @@
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   opacity: 0.12;
   background: linear-gradient(
     120deg,
@@ -173,7 +188,7 @@
 
 .hero-badge span {
   color: #c7b895;
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -181,7 +196,7 @@
 .hero-badge strong {
   color: var(--gold);
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 26px;
   font-style: italic;
   font-weight: 500;
   line-height: 1;
@@ -219,17 +234,12 @@
   animation-delay: 0.2s;
 }
 
-.hero-judge-icon {
-  color: #b5a58f;
-  font-size: 24px;
-}
-
 .hero-judge-caption {
   position: absolute;
   bottom: -34px;
   left: 0;
   color: #e6d6c4;
-  font-size: 7px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -237,7 +247,7 @@
   display: block;
   margin-top: 3px;
   color: var(--muted);
-  font-size: 6px;
+  font-size: 12px;
 }
 
 /* Previous / next arrows and dots */
@@ -263,7 +273,7 @@
   border-radius: 50%;
   background: transparent;
   color: var(--gold);
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
   transition:
@@ -302,7 +312,7 @@
 }
 
 @media (max-width: 800px) {
-  .hero {
+  .hero-slide {
     gap: 28px;
     min-height: 600px;
     padding: 65px 6vw 76px;
@@ -322,7 +332,7 @@
 }
 
 @media (max-width: 560px) {
-  .hero {
+  .hero-slide {
     grid-template-columns: 1fr;
     gap: 27px;
     min-height: 0;
@@ -331,6 +341,23 @@
 
   .hero-copy {
     order: 1;
+  }
+
+  .hero-judges {
+    inset: 10% 6% 28%;
+    gap: 8px;
+  }
+
+  .hero-judge-caption {
+    top: calc(100% + 6px);
+    bottom: auto;
+    width: 100%;
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .hero-judge-caption small {
+    font-size: 11px;
   }
 
   .hero-visual {
@@ -346,7 +373,7 @@
   }
 
   .hero-description {
-    font-size: 10px;
+    font-size: 15px;
   }
 
   .hero-details {
@@ -355,7 +382,7 @@
   }
 
   .hero-detail {
-    font-size: 7px;
+    font-size: 12px;
   }
 
   .hero-badge {
@@ -366,11 +393,11 @@
   }
 
   .hero-badge span {
-    font-size: 5px;
+    font-size: 11px;
   }
 
   .hero-badge strong {
-    font-size: 17px;
+    font-size: 20px;
   }
 
   .hero-controls {

@@ -1,5 +1,7 @@
+import Picture from '../../components/Picture';
 import Reveal from '../../components/Reveal';
 import { chairMessage } from '../../content/chairMessage';
+import { images } from '../../content/images';
 
 export default function ChairMessage() {
   return (
@@ -16,20 +18,17 @@ export default function ChairMessage() {
           <p>{chairMessage.message}</p>
           <footer>
             <span className="chair-author-name">— {chairMessage.authorName}</span>
-            <span className="chair-author-role">{chairMessage.authorRole}</span>
+            <span className="chair-author-role">
+              <s>{chairMessage.authorOldRole}</s> {chairMessage.authorRole}
+            </span>
           </footer>
         </blockquote>
       </div>
 
       <figure className="chair-portrait">
         <div className="chair-portrait-frame">
-          <span className="silhouette" aria-hidden="true" />
-          <span className="image-label">{chairMessage.portraitLabel}</span>
+          <Picture src={images.chairPortrait} alt={chairMessage.authorName} />
         </div>
-        <figcaption>
-          <span className="chair-portrait-role">{chairMessage.portraitCaptionRole}</span>
-          <span className="chair-portrait-name">{chairMessage.authorName}</span>
-        </figcaption>
       </figure>
     </Reveal>
   );
