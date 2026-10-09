@@ -4,7 +4,7 @@ import SiteLogo from './SiteLogo';
 const navigationLinks = [
   { page: 'home', label: 'Home' },
   { page: 'event', label: 'Event' },
-  { page: 'graduates', label: 'Graduates' },
+  { page: 'graduates', label: 'Nominees' },
   { page: 'judges', label: 'Judges' },
 ];
 
