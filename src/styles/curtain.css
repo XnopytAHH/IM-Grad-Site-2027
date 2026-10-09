@@ -1,0 +1,99 @@
+/* Opening red theatre curtain shown on first load: both halves are drawn open and gather at the sides. */
+
+body.curtain-active {
+  overflow: hidden;
+}
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(
+      90deg,
+      #6e0d14 0,
+      #b3172a 3.5%,
+      #8c1120 7%,
+      #4a070d 9%,
+      #6e0d14 11%
+    );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.curtain-panel-left {
+  left: 0;
+}
+
+.curtain-panel-right {
+  right: 0;
+}
+
+/* Two stages: the bottom corners are drawn out to open a gap, then the curtain slides straight off screen. */
+.curtain.is-open .curtain-panel-left {
+  animation:
+    curtain-draw-left 1.8s cubic-bezier(0.5, 0, 0.3, 1) forwards,
+    curtain-exit-left 1.2s ease-in 1.8s forwards;
+}
+
+.curtain.is-open .curtain-panel-right {
+  animation:
+    curtain-draw-right 1.8s cubic-bezier(0.5, 0, 0.3, 1) forwards,
+    curtain-exit-right 1.2s ease-in 1.8s forwards;
+}
+
+@keyframes curtain-draw-left {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 30% 100%, 0 100%);
+  }
+}
+
+@keyframes curtain-draw-right {
+  from {
+    clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(100% 0, 0 0, 70% 100%, 100% 100%);
+  }
+}
+
+@keyframes curtain-exit-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes curtain-exit-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(70px, 11vw, 130px);
+  display: block;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
+  transition: transform 0.7s ease-in 3s;
+}
+
+/* Waits for the curtains to clear the sides, then lifts off the top. */
+.curtain.is-open .curtain-valance {
+  transform: translateY(-120%);
+}
+

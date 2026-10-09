@@ -1,6 +1,7 @@
 /* Order matters: later files can override earlier ones. */
 @import './base.css';
 @import './animations.css';
+@import './curtain.css';
 @import './announcement-bar.css';
 @import './site-header.css';
 @import './site-footer.css';

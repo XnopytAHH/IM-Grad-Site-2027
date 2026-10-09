@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
+import Curtain from './components/Curtain';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
 import EventPage from './pages/EventPage';
@@ -51,6 +52,7 @@ export default function App() {
 
   return (
     <>
+      <Curtain />
       {isAnnouncementVisible && (
         <AnnouncementBar goToPage={goToPage} onDismiss={() => setIsAnnouncementVisible(false)} />
       )}
