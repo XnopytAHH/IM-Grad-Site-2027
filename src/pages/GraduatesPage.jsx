@@ -136,7 +136,7 @@ export default function GraduatesPage({ goToPage }) {
                   className="nominee-link"
                 >
                   <NomineeCard
-                    eyebrow={`${nominee.classGroup} — ${nominee.number}`}
+                    eyebrow={nominee.classGroup || 'Class of 2027'}
                     title={nominee.name}
                     subtitle={nominee.project}
                     image={nominee.image}

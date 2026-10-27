@@ -1,0 +1,126 @@
+{
+  "name": "Lim En Xu, Jayson",
+  "description": "I am the coder of this website",
+  "skills": [
+    "Programming",
+    "Design/Illustration"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "Testing project",
+      "description": "A fake project i made up for this form to test it",
+      "collaborators": [
+        "Andre Lim Zhe Kai"
+      ],
+      "poster": {
+        "filename": "LimEnXuJaysonPoster1.png"
+      },
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "photos": [
+        {
+          "filename": "LimEnXuJaysonPhoto1_1.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto1_2.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto1_3.png"
+        }
+      ]
+    },
+    {
+      "projectNumber": 2,
+      "title": "Testing project",
+      "description": "A fake project i made up for this form to test it",
+      "collaborators": [
+        "Andre Lim Zhe Kai"
+      ],
+      "poster": {
+        "filename": "LimEnXuJaysonPoster2.png"
+      },
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "photos": [
+        {
+          "filename": "LimEnXuJaysonPhoto2_1.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto2_2.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto2_3.png"
+        }
+      ]
+    },
+    {
+      "projectNumber": 3,
+      "title": "Testing project",
+      "description": "A fake project i made up for this form to test it",
+      "collaborators": [
+        "Andre Lim Zhe Kai"
+      ],
+      "poster": {
+        "filename": "LimEnXuJaysonPoster3.png"
+      },
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "photos": [
+        {
+          "filename": "LimEnXuJaysonPhoto3_1.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto3_2.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto3_3.png"
+        }
+      ]
+    },
+    {
+      "projectNumber": 4,
+      "title": "Testing project",
+      "description": "A fake project i made up for this form to test it",
+      "collaborators": [
+        "Andre Lim Zhe Kai"
+      ],
+      "poster": {
+        "filename": "LimEnXuJaysonPoster4.png"
+      },
+      "videoUrl": "",
+      "photos": [
+        {
+          "filename": "LimEnXuJaysonPhoto4_1.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto4_2.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto4_3.png"
+        }
+      ]
+    },
+    {
+      "projectNumber": 5,
+      "title": "Testing project",
+      "description": "A fake project i made up for this form to test it",
+      "collaborators": [
+        "Andre Lim Zhe Kai"
+      ],
+      "poster": {
+        "filename": "LimEnXuJaysonPoster5.png"
+      },
+      "videoUrl": "",
+      "photos": [
+        {
+          "filename": "LimEnXuJaysonPhoto5_1.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto5_2.png"
+        },
+        {
+          "filename": "LimEnXuJaysonPhoto5_3.png"
+        }
+      ]
+    }
+  ],
+  "exportErrors": []
+}

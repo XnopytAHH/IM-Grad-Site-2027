@@ -61,6 +61,7 @@
   height: 100%;
   background: #000;
   object-fit: contain;
+  border: 0;
 }
 
 .media-controls {

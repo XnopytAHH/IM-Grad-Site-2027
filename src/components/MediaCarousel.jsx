@@ -20,6 +20,29 @@ function Video({ src, poster, label }) {
   );
 }
 
+function youtubeEmbedUrl(url) {
+  const match = String(url).match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/,
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+}
+
+function YouTube({ src, label }) {
+  const embedUrl = youtubeEmbedUrl(src);
+  if (!embedUrl) return null;
+
+  return (
+    <iframe
+      className="media-video"
+      src={embedUrl}
+      title={label}
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+      allowFullScreen
+      loading="lazy"
+    />
+  );
+}
+
 // Shows a project's photos and videos in one frame. With more than one item it becomes a
 // sliding carousel with arrows and dots. Each item is `{ type: 'image' | 'video', src, poster? }`.
 export default function MediaCarousel({ items, label }) {
@@ -48,7 +71,9 @@ export default function MediaCarousel({ items, label }) {
               aria-hidden={index !== currentIndex}
               {...(index === currentIndex ? {} : { inert: '' })}
             >
-              {item.type === 'video' ? (
+              {item.type === 'youtube' ? (
+                <YouTube src={item.src} label={`${label}, video ${index + 1}`} />
+              ) : item.type === 'video' ? (
                 <Video src={item.src} poster={item.poster} label={`${label}, video ${index + 1}`} />
               ) : (
                 <Picture src={item.src} alt={`${label}, image ${index + 1}`} />
@@ -72,7 +97,7 @@ export default function MediaCarousel({ items, label }) {
               <button
                 key={index}
                 className={index === currentIndex ? 'is-current' : ''}
-                aria-label={`Show ${item.type === 'video' ? 'video' : 'image'} ${index + 1} of ${count}`}
+                aria-label={`Show ${item.type === 'image' ? 'image' : 'video'} ${index + 1} of ${count}`}
                 onClick={() => showSlide(index)}
               />
             ))}

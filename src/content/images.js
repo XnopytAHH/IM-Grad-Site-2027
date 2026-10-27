@@ -10,7 +10,14 @@ export const images = {
   eventMap: 'event/map.jpg', // Event page, map to the venue
 };
 
+// Images bundled from `src/graduates/` already have their final address.
+const bundledUrls = new Set();
+export const registerBundledUrl = (url) => {
+  bundledUrls.add(url);
+  return url;
+};
+
 export function imageUrl(path) {
-  if (/^(https?:)?\/\//.test(path)) return path;
+  if (bundledUrls.has(path) || /^(https?:)?\/\//.test(path)) return path;
   return `${import.meta.env.BASE_URL}images/${path}`;
 }

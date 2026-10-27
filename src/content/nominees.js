@@ -1,104 +1,78 @@
-// Every graduate shown on the Graduates page.
-// The tabs on that page are built from `classGroups`, so a nominee's
-// `classGroup` must match one of the names below.
+import { registerBundledUrl } from './images';
 
-export const classGroups = ['IM01', 'IM02', 'IM03'];
-
-const nomineeList = [
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM01', name: '[Student name]', project: '[Project title]' },
-
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM02', name: '[Student name]', project: '[Project title]' },
-
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-  { classGroup: 'IM03', name: '[Student name]', project: '[Project title]' },
-];
-
-// Gives every graduate an id, a portrait and a list of projects, numbered within their class:
-// the 1st IM01 graduate is `IM01-01`, with the portrait `graduates/IM01-01.jpg`.
-// Each graduate also gets a page at `#graduate/IM01-01`.
+// Every graduate shown on the Graduates page, read from the student folders in
+// `src/graduates/<Student Name>/`. Each folder holds a `student.json`
+// (name, description, skills, projects) plus the images it refers to.
 //
-// A graduate with a single project only needs `project` (its title) above. To show several
-// projects, give them a `projects` list instead; the page adds one section per project:
-//
-//   {
-//     classGroup: 'IM01',
-//     name: 'Jane Tan',
-//     bio: 'A few words about Jane.',
-//     linkedin: 'https://www.linkedin.com/in/jane',
-//     github: 'https://github.com/jane',
-//     portfolio: 'https://jane.example.com',
-//     projects: [
-//       {
-//         title: 'Project one',
-//         category: 'Game',
-//         description: 'What it is and how it was made.',
-//         media: [
-//           { type: 'image', src: 'projects/jane-1.jpg' },
-//           { type: 'video', src: 'projects/jane-demo.mp4', poster: 'projects/jane-demo.jpg' },
-//         ],
-//       },
-//       { title: 'Project two', category: 'App', description: '...', media: [...] },
-//     ],
-//   },
-//
-// `linkedin`, `github` and `portfolio` are optional; only the ones filled in appear as buttons.
-// `media` takes any mix of images and videos (files in `public/images/`, or full web addresses).
-// When a project has more than one, they become a carousel.
-const countsByClass = {};
+// To add a graduate, drop their exported folder into `src/graduates/`.
+// Optional `student.json` fields: `classGroup` (e.g. "IM01", used for the tabs on the
+// Graduates page), `linkedin`, `github` and `portfolio`.
 
-export const nominees = nomineeList.map((nominee) => {
-  countsByClass[nominee.classGroup] = (countsByClass[nominee.classGroup] ?? 0) + 1;
-  const number = String(countsByClass[nominee.classGroup]).padStart(2, '0');
-  const id = `${nominee.classGroup}-${number}`;
+const studentFiles = import.meta.glob('../graduates/*/student.json', {
+  eager: true,
+  import: 'default',
+});
 
-  const projects = (
-    nominee.projects ?? [
-      {
-        title: nominee.project,
-        media: [{ type: 'image', src: `projects/${id}.jpg` }],
-      },
-    ]
-  ).map((project) => ({
-    category: '[Category]',
-    description:
-      '[A short description of the project — what it is, the idea behind it and the tools used. Around 60–100 words sits best here.]',
-    media: [{ type: 'image', src: '' }],
-    ...project,
-  }));
+const imageFiles = import.meta.glob('../graduates/*/*.{png,jpg,jpeg,gif,webp,avif,svg}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const toPath = (folder, filename) => {
+  const url = imageFiles[`../graduates/${folder}/${filename}`];
+  return url ? registerBundledUrl(url) : '';
+};
+
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+function buildProject(folder, project) {
+  const media = [];
+  if (project.poster?.filename) {
+    media.push({ type: 'image', src: toPath(folder, project.poster.filename) });
+  }
+  if (project.videoUrl) media.push({ type: 'youtube', src: project.videoUrl });
+  for (const photo of project.photos ?? []) {
+    if (photo?.filename) media.push({ type: 'image', src: toPath(folder, photo.filename) });
+  }
 
   return {
-    bio: '[A short bio — who they are, what they love making and what comes next.]',
-    ...nominee,
-    id,
-    number,
-    image: `graduates/${id}.jpg`,
-    projects,
-    project: projects[0].title,
+    title: project.title || 'Untitled project',
+    description: project.description ?? '',
+    collaborators: project.collaborators ?? [],
+    media,
   };
-});
+}
+
+export const nominees = Object.entries(studentFiles)
+  .map(([filePath, student]) => {
+    const folder = filePath.split('/').slice(-2, -1)[0];
+    const projects = (student.projects ?? [])
+      .slice()
+      .sort((a, b) => (a.projectNumber ?? 0) - (b.projectNumber ?? 0))
+      .map((project) => buildProject(folder, project));
+
+    return {
+      id: slugify(student.name || folder),
+      name: student.name || folder,
+      bio: student.description ?? '',
+      skills: student.skills ?? [],
+      classGroup: student.classGroup ?? '',
+      linkedin: student.linkedin,
+      github: student.github,
+      portfolio: student.portfolio,
+      projects,
+      project: projects[0]?.title ?? '',
+      image: projects[0]?.media.find((item) => item.type === 'image')?.src ?? '',
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+export const classGroups = [
+  ...new Set(nominees.map((nominee) => nominee.classGroup).filter(Boolean)),
+].sort();

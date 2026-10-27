@@ -47,10 +47,13 @@ export default function GraduatePage({ goToPage, param }) {
 
             <Reveal className="graduate-info">
               <span className="eyebrow">
-                {nominee.classGroup} — {nominee.number}
+                {nominee.classGroup || 'Class of 2027'}
               </span>
               <h1>{nominee.name}</h1>
               <p>{nominee.bio}</p>
+              {nominee.skills.length > 0 && (
+                <p className="graduate-skills">{nominee.skills.join(' · ')}</p>
+              )}
               {links.length > 0 && (
                 <div className="graduate-links">
                   {links.map((link, index) => (
@@ -74,12 +77,15 @@ export default function GraduatePage({ goToPage, param }) {
               <MediaCarousel items={project.media} label={project.title} />
               <div className="graduate-project-text">
                 <div>
-                  <span className="eyebrow">
-                    Project {padNumber(index + 1)} · {project.category}
-                  </span>
+                  <span className="eyebrow">Project {padNumber(index + 1)}</span>
                   <h2>{project.title}</h2>
                 </div>
                 <p>{project.description}</p>
+                {project.collaborators.length > 0 && (
+                  <p className="graduate-collaborators">
+                    With {project.collaborators.join(', ')}
+                  </p>
+                )}
               </div>
             </Reveal>
           ))}
