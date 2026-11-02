@@ -1,0 +1,29 @@
+{
+  "name": "Ashwinii D/O Krishnan",
+  "classGroup": "IM03",
+  "description": "hello this is just for the testing idk what i want to write about myself yet im so cool im so awesome im so happy im so awesome im so cool im amazing",
+  "skills": [
+    "Design/Illustration",
+    "UI/UX"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "happy",
+      "description": "happy happy happy",
+      "collaborators": [
+        "none"
+      ],
+      "poster": {
+        "filename": "AshwiniiDOKrishnanPoster1.png"
+      },
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "photos": [
+        {
+          "filename": "AshwiniiDOKrishnanPhoto1_1.png"
+        }
+      ]
+    }
+  ],
+  "exportErrors": []
+}

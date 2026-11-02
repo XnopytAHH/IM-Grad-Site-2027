@@ -1,0 +1,29 @@
+{
+  "name": "Janelle Ng Xin Hui",
+  "classGroup": "IM03",
+  "description": "Hello testing testing paragpahrs paragraphs ",
+  "skills": [
+    "UI/UX",
+    "Marketing"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "lala",
+      "description": "lakalala ",
+      "collaborators": [
+        "None"
+      ],
+      "poster": {
+        "filename": "JanelleNgXinHuiPoster1.png"
+      },
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "photos": [
+        {
+          "filename": "JanelleNgXinHuiPhoto1_1.png"
+        }
+      ]
+    }
+  ],
+  "exportErrors": []
+}

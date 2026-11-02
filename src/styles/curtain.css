@@ -1,10 +1,16 @@
-/* Opening red theatre curtain shown on first load: both halves are drawn open and gather at the sides. */
+/* Opening red velvet theatre curtain shown on first load (see Curtain.jsx).
+   Timeline after `.is-open`: the folds gather to the sides (0–2.4s) while the hem sways,
+   then the gathered drapes slide off (2.3–3.3s) and the valance lifts away (2.6–3.4s). */
 
 body.curtain-active {
   overflow: hidden;
 }
 
 .curtain {
+  --velvet-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.035' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --gather-ease: cubic-bezier(0.55, 0.05, 0.25, 1);
+  --sway: 1; /* how far the hem swings; less on tall screens, where it travels further */
+
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -12,88 +18,171 @@ body.curtain-active {
   overflow: hidden;
 }
 
-.curtain-panel {
+/* Each half fills the screen; the right one is a mirror image of the left. */
+.curtain-half,
+.curtain-exit,
+.curtain-sway {
+  position: absolute;
+  inset: 0;
+}
+
+.curtain-half-right {
+  transform: scaleX(-1);
+}
+
+/* The right half sits in front where the two overlap in the middle. */
+.curtain-half-right {
+  z-index: 1;
+}
+
+.curtain-sway {
+  transform-origin: 50% 0;
+}
+
+/* One velvet fold: rounded light across its width, shade at the top under the valance, warm
+   footlight near the floor, fine vertical grain and a gently scalloped, gold-edged hem. */
+.curtain-fold {
   position: absolute;
   top: 0;
-  bottom: 0;
-  width: 50.2%;
+  bottom: -4px;
+  overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 6px 6px;
   background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.35)),
-    repeating-linear-gradient(
+    var(--velvet-grain),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0) 24%,
+      rgba(0, 0, 0, 0) 66%,
+      rgba(255, 150, 90, 0.1) 86%,
+      rgba(0, 0, 0, 0.3) 100%
+    ),
+    linear-gradient(
       90deg,
-      #6e0d14 0,
-      #b3172a 3.5%,
-      #8c1120 7%,
-      #4a070d 9%,
-      #6e0d14 11%
+      #1c0204 0%,
+      #560910 13%,
+      #93121f 32%,
+      #bf2639 46%,
+      #d8475a 51%,
+      #a8172a 60%,
+      #680b15 80%,
+      #240306 100%
     );
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transform-origin: 0 0;
+  will-change: transform;
 }
 
-.curtain-panel-left {
-  left: 0;
-}
-
-.curtain-panel-right {
+/* A plain gold band along the hem, matching the valance's gold edge. */
+.curtain-fold::before {
+  content: '';
+  position: absolute;
   right: 0;
+  bottom: 14px; /* clear of the curved hem and the 4px the fold hangs off screen */
+  left: 0;
+  height: 3px;
+  background: #d7b66d;
 }
 
-/* Two stages: the bottom corners are drawn out to open a gap, then the curtain slides straight off screen. */
-.curtain.is-open .curtain-panel-left {
-  animation:
-    curtain-draw-left 1.8s cubic-bezier(0.5, 0, 0.3, 1) forwards,
-    curtain-exit-left 1.2s ease-in 1.8s forwards;
+/* Folds pressed together at the side fall into deeper shadow. */
+.curtain-fold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.55));
+  opacity: 0;
 }
 
-.curtain.is-open .curtain-panel-right {
-  animation:
-    curtain-draw-right 1.8s cubic-bezier(0.5, 0, 0.3, 1) forwards,
-    curtain-exit-right 1.2s ease-in 1.8s forwards;
-}
-
-@keyframes curtain-draw-left {
-  from {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-  to {
-    clip-path: polygon(0 0, 100% 0, 30% 100%, 0 100%);
-  }
-}
-
-@keyframes curtain-draw-right {
-  from {
-    clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%);
-  }
-  to {
-    clip-path: polygon(100% 0, 0 0, 70% 100%, 100% 100%);
-  }
-}
-
-@keyframes curtain-exit-left {
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes curtain-exit-right {
-  to {
-    transform: translateX(100%);
-  }
+/* Warm stage light on the closed curtain, which fades as it opens. */
+.curtain-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 38% 46% at 50% 56%, rgba(255, 205, 150, 0.2), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45));
+  transition: opacity 0.9s ease;
 }
 
 .curtain-valance {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 3;
+  display: block;
   width: 100%;
   height: clamp(70px, 11vw, 130px);
-  display: block;
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
-  transition: transform 0.7s ease-in 3s;
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.75, 0) 2.6s;
 }
 
-/* Waits for the curtains to clear the sides, then lifts off the top. */
+/* Opening */
+
+.curtain.is-open .curtain-fold {
+  animation: curtain-gather 2.1s var(--gather-ease) var(--delay) forwards;
+}
+
+.curtain.is-open .curtain-fold::after {
+  animation: curtain-shade 2.1s var(--gather-ease) var(--delay) forwards;
+}
+
+.curtain.is-open .curtain-sway {
+  animation: curtain-sway 2.8s ease-in-out forwards;
+}
+
+.curtain.is-open .curtain-exit {
+  animation: curtain-exit 1s cubic-bezier(0.4, 0, 0.7, 0.3) 2.3s forwards;
+}
+
+.curtain.is-open .curtain-spotlight {
+  opacity: 0;
+}
+
 .curtain.is-open .curtain-valance {
   transform: translateY(-120%);
 }
 
+@keyframes curtain-gather {
+  to {
+    transform: translateX(var(--gather-x)) scaleX(var(--gather-scale));
+  }
+}
+
+@keyframes curtain-shade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* The hem trails behind the top as the curtain is drawn, swings past, then settles. */
+@keyframes curtain-sway {
+  0% {
+    transform: skewX(0);
+  }
+  12% {
+    transform: skewX(calc(0.6deg * var(--sway)));
+  }
+  38% {
+    transform: skewX(calc(3.2deg * var(--sway)));
+  }
+  64% {
+    transform: skewX(calc(-1.4deg * var(--sway)));
+  }
+  84% {
+    transform: skewX(calc(0.5deg * var(--sway)));
+  }
+  100% {
+    transform: skewX(0);
+  }
+}
+
+@keyframes curtain-exit {
+  to {
+    transform: translateX(-24vw);
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .curtain {
+    --sway: 0.4;
+  }
+}

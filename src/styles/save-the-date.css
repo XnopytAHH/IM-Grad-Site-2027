@@ -1,0 +1,181 @@
+/* "Save the date" popup with add-to-calendar options (SaveTheDateDialog.jsx). */
+
+body.dialog-open {
+  overflow: hidden;
+}
+
+.save-date {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(215, 182, 109, 0.09), transparent 60%),
+    linear-gradient(160deg, #62141c, var(--wine) 45%, #3e0a0f);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  color: var(--cream);
+}
+
+.save-date[open] {
+  animation: save-date-in 0.35s var(--ease-out);
+}
+
+.save-date::backdrop {
+  background: rgba(10, 7, 8, 0.72);
+  backdrop-filter: blur(4px);
+  animation: save-date-fade 0.35s ease;
+}
+
+@keyframes save-date-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+@keyframes save-date-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.save-date-panel {
+  position: relative;
+  padding: 30px 28px 26px;
+}
+
+.save-date-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(244, 238, 228, 0.2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.save-date-close:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.save-date-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.save-date h2 {
+  margin: 10px 40px 18px 0;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.save-date-summary {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.save-date-summary div {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 12px;
+}
+
+.save-date-summary dt {
+  color: var(--gold);
+  font-size: 12px;
+  font-stretch: 78%;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.save-date-summary dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.save-date-prompt {
+  margin: 20px 0 10px;
+  color: var(--soft-text);
+  font-size: 14px;
+}
+
+.save-date-options {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.save-date-options a {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  border-radius: 12px;
+  background: rgba(18, 13, 14, 0.35);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s var(--ease-out);
+}
+
+.save-date-options a:hover {
+  border-color: var(--gold);
+  background: rgba(18, 13, 14, 0.55);
+  transform: translateY(-1px);
+}
+
+.save-date-option-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(215, 182, 109, 0.14);
+  color: var(--gold);
+}
+
+.save-date-option-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.save-date-options strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .save-date-panel {
+    padding: 26px 20px 20px;
+  }
+
+  .save-date h2 {
+    font-size: 25px;
+  }
+}

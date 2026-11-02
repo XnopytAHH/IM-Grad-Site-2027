@@ -1,0 +1,354 @@
+/* Event page: "Getting there" — a live map beside one card per way of travelling. */
+
+.getting-there {
+  padding: 84px 0 96px;
+  background: var(--ink);
+}
+
+.getting-there-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 36px;
+}
+
+.getting-there-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.getting-there-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: stretch;
+  gap: 24px;
+}
+
+/* Map */
+
+/* Stretches to the height of the route cards beside it. */
+.venue-map {
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+/* Inverting and turning the hue back round gives a dark map that keeps the red pin red. */
+.venue-map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.55) brightness(0.92) contrast(0.95);
+}
+
+/* Darkens the bottom of the map so the venue card reads clearly. */
+.venue-map::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(18, 13, 14, 0.85), transparent);
+  pointer-events: none;
+}
+
+.venue-card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  z-index: 1;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(25, 21, 22, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.venue-card .eyebrow {
+  font-size: 12px;
+}
+
+.venue-card h3 {
+  margin: 8px 0 4px;
+  font-family: var(--font-accent);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.venue-card p {
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 14px;
+}
+
+.venue-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Route cards */
+
+.route-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.route-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(85, 16, 22, 0.55), rgba(85, 16, 22, 0.2));
+  transition: border-color 0.25s;
+}
+
+.route-card:hover {
+  border-color: rgba(215, 182, 109, 0.55);
+}
+
+.route-card-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(215, 182, 109, 0.12);
+  color: var(--gold);
+}
+
+.route-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.route-card h3 {
+  margin: 2px 0 6px;
+  color: var(--gold);
+  font-size: 13px;
+  font-stretch: 78%;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.route-card p {
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Bus service numbers as little chips */
+.bus-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-card-bus .bus-numbers {
+  margin-top: 12px;
+}
+
+.bus-numbers li {
+  min-width: 34px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* MRT station → buses */
+.train-routes {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.train-routes > li {
+  display: grid;
+  grid-template-columns: minmax(150px, auto) 14px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.mrt-station {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mrt-code {
+  min-width: 42px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--mrt-line, var(--muted));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.train-routes-arrow {
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid var(--muted);
+  border-right: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.route-steps {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.route-steps li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 1.5;
+  counter-increment: step;
+}
+
+.route-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.5px;
+  border: 1px solid rgba(215, 182, 109, 0.5);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.route-highlight {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px !important;
+}
+
+.route-highlight strong {
+  color: var(--cream);
+  font-family: var(--font-accent);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.route-highlight span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .getting-there-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-map {
+    min-height: 420px;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .getting-there {
+    padding: 56px 0 64px;
+  }
+
+  .getting-there-heading h2 {
+    font-size: 34px;
+  }
+
+  /* The venue card moves under the map instead of covering it. */
+  .venue-map {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .venue-map iframe {
+    position: static;
+    height: 300px;
+  }
+
+  .venue-map::after {
+    display: none;
+  }
+
+  .venue-card {
+    position: static;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--panel);
+    backdrop-filter: none;
+  }
+
+  .route-card {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 16px;
+  }
+
+  .route-card-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .route-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .train-routes > li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .train-routes-arrow {
+    display: none;
+  }
+
+  .train-routes > li + li {
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+}

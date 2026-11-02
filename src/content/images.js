@@ -7,7 +7,6 @@ export const images = {
   chairPortrait: 'chair-portrait.jpg', // Home page, "Message to the graduates"
   classPhoto: 'class-photo.jpg', // Graduates page, wide group photo
   eventVenue: 'event/venue.jpg', // Event page, photo of the venue
-  eventMap: 'event/map.jpg', // Event page, map to the venue
 };
 
 // Images bundled from `src/graduates/` already have their final address.

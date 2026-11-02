@@ -53,6 +53,14 @@
   font-weight: 500;
 }
 
+/* Graduates page: bigger names, class badge underneath. */
+.nominee-grid .nominee-caption h3 {
+  margin-bottom: 9px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .nominee-caption p {
   margin: 0;
   color: var(--muted);

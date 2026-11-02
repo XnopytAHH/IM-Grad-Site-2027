@@ -1,16 +1,15 @@
-import PageLink from './PageLink';
 import { siteInfo } from '../content/siteInfo';
 
-export default function AnnouncementBar({ goToPage, onDismiss }) {
+export default function AnnouncementBar({ onSaveTheDate, onDismiss }) {
   return (
     <div className="announcement-bar" role="region" aria-label="Announcement">
       <span className="announcement-icon" aria-hidden="true">
         ✳
       </span>
       <span>{siteInfo.announcement}</span>
-      <PageLink to="event" goToPage={goToPage} className="announcement-link">
+      <button className="announcement-link" onClick={onSaveTheDate}>
         Save the date!
-      </PageLink>
+      </button>
       <button
         className="announcement-dismiss"
         aria-label="Dismiss announcement"

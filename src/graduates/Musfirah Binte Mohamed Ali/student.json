@@ -1,0 +1,27 @@
+{
+  "name": "Musfirah Binte Mohamed Ali",
+  "classGroup": "IM01",
+  "description": "Hi, I'm Musfirah but everyone calls me Firah! I love design and tech, so this diploma felt like the perfect mix for me. After graduation, I hope to work in marketing or product design.\n\nFor fun, I love to sleep, eat, and watch crime shows like Criminal Minds, High Potential, and The Mentalist — I'm always juggling more than 10 shows at once! I love the colour green even though I own more pink, and I collect noisy keychains to make my bag jingle wherever I go.",
+  "skills": [
+    "UI/UX",
+    "Marketing"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "Daffodil Makes Friends",
+      "description": "Daffodil Makes Friends is a children's book about Daffodil, a dragon living in the forest, and how the other creatures learn not to judge a book by its cover.It comes with an AR app with activities to help children develop their fine motor skills, plus a custom PR kit with toys and physical activities so children can learn and play beyond the book.",
+      "collaborators": [
+        "Nur Darwisha Binte Abdul Razak",
+        "Wong Zhi Lin",
+        "Hazel Wang Sim Yee"
+      ],
+      "poster": {
+        "filename": "MusfirahBinteMohamedAliPoster1.png"
+      },
+      "videoUrl": "https://youtu.be/iJJ7VTzrnfM?si=iSC2EOiLswLy-ffn",
+      "photos": []
+    }
+  ],
+  "exportErrors": []
+}

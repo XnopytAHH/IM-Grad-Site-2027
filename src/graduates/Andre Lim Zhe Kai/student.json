@@ -1,0 +1,51 @@
+{
+  "name": "Andre Lim Zhe Kai",
+  "classGroup": "IM02",
+  "description": "FAKE TEST STUDENT — delete this folder before launch. Andre builds playful interactive spaces and likes making sound reactive to the player.",
+  "skills": [
+    "Unity",
+    "Sound Design"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "Echo Garden",
+      "description": "A test project for checking collaborator links and long descriptions. The first two chips should link to real graduate pages; the last one has no page and should stay a plain outlined chip. This description is deliberately long so it gets cut off and scrolls by itself. Echo Garden is an interactive soundscape where every plant reacts to the player's voice: humming makes the vines curl, clapping scatters a flock of glowing seeds, and staying quiet lets the garden slowly grow back. The project was built in Unity over twelve weeks, with spatial audio done in FMOD and the plants animated with a custom shader that reads the microphone's volume and pitch. Playtesting showed that people spent much longer in the garden when it responded to small sounds, so the final version rewards whispering as much as shouting. Behind the scenes, the team recorded over two hundred short sound samples in a botanical garden at dawn, then layered them so that no two visits sound quite the same. An accessibility pass added captions for every sound cue and a mode where the garden reacts to button presses instead of the microphone. If you can read this sentence without scrolling yourself, the auto-scroll is working.",
+      "collaborators": [
+        "Jayson Lim En Xu",
+        "Kwek Sin En",
+        "Not A Real Student"
+      ],
+      "poster": {
+        "filename": "AndreLimZheKaiPoster1.svg"
+      },
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "photos": [
+        {
+          "filename": "AndreLimZheKaiPhoto1_1.svg"
+        },
+        {
+          "filename": "AndreLimZheKaiPhoto1_2.svg"
+        }
+      ]
+    },
+    {
+      "projectNumber": 2,
+      "title": "Night Market VR",
+      "description": "Second test project, with no trailer and a single photo.",
+      "collaborators": [
+        "Musfirah Binte Mohamed Ali"
+      ],
+      "poster": {
+        "filename": "AndreLimZheKaiPoster2.svg"
+      },
+      "videoUrl": "",
+      "photos": [
+        {
+          "filename": "AndreLimZheKaiPhoto2_1.svg"
+        }
+      ]
+    }
+  ],
+  "exportErrors": []
+}

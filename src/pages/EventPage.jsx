@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal';
 import { eventDetails } from '../content/eventDetails';
 import { images } from '../content/images';
 import { siteInfo } from '../content/siteInfo';
+import GettingThere from './event/GettingThere';
 
 function DetailList({ title, items }) {
   return (
@@ -22,7 +23,7 @@ function DetailList({ title, items }) {
   );
 }
 
-export default function EventPage({ goToPage }) {
+export default function EventPage({ goToPage, onSaveTheDate }) {
   const keyDetails = [
     { label: 'Date', value: siteInfo.date },
     { label: 'Time', value: eventDetails.showHours },
@@ -34,13 +35,12 @@ export default function EventPage({ goToPage }) {
     <main>
       <section className="event-hero">
         <PageIntro
-          eyebrow={`${siteInfo.school} · ${siteInfo.course}`}
+          eyebrow={`${siteInfo.school} ${siteInfo.course} Graduation Showcase`}
           title={
             <>
               Event <em>Details</em>
             </>
           }
-          description={eventDetails.intro}
         />
 
         <Reveal className="event-key-details section-wrap">
@@ -50,6 +50,16 @@ export default function EventPage({ goToPage }) {
               <strong>{detail.value}</strong>
             </div>
           ))}
+        </Reveal>
+
+        <Reveal className="event-save-date">
+          <button className="button button-gold" onClick={onSaveTheDate}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+              <path d="M3.5 10h17M8 3v4M16 3v4" strokeLinecap="round" />
+            </svg>
+            Save the date
+          </button>
         </Reveal>
       </section>
 
@@ -74,15 +84,6 @@ export default function EventPage({ goToPage }) {
             <Reveal className="event-photo">
               <Picture src={images.eventVenue} alt={siteInfo.venueName} />
             </Reveal>
-            <DetailList title="Getting there" items={eventDetails.gettingThere} />
-          </div>
-        </div>
-
-        <div className="section-wrap event-columns">
-          <Reveal className="event-map">
-            <Picture src={images.eventMap} alt={`Map to ${siteInfo.venueName}`} />
-          </Reveal>
-          <div className="event-side">
             <DetailList
               title="Good to know"
               items={[
@@ -98,6 +99,8 @@ export default function EventPage({ goToPage }) {
           </div>
         </div>
       </section>
+
+      <GettingThere />
     </main>
   );
 }

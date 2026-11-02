@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="hsl(230,45%,38%)"/><stop offset="1" stop-color="hsl(270,50%,16%)"/>
+  </linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <circle cx="1152.0" cy="270.0" r="162.0" fill="hsl(230,60%,70%)" opacity="0.35"/>
+  <text x="50%" y="50%" fill="#f4eee4" font-family="Arial, sans-serif" font-weight="700" font-size="72.0" text-anchor="middle" dominant-baseline="middle">Echo Garden · 2</text>
+  <text x="50%" y="540.0" fill="#f4eee4" opacity="0.6" font-family="Arial, sans-serif" font-size="36.0" text-anchor="middle">TEST DATA</text>
+</svg>

@@ -2,7 +2,15 @@ import Picture from './Picture';
 import Reveal from './Reveal';
 
 // A framed card with a photo slot, used for graduates and featured projects.
-export default function NomineeCard({ eyebrow, title, subtitle, image, isFeatured = false }) {
+// `eyebrow`, `subtitle` and `classGroup` (shown as a coloured badge) are all optional.
+export default function NomineeCard({
+  eyebrow,
+  title,
+  subtitle,
+  classGroup,
+  image,
+  isFeatured = false,
+}) {
   return (
     <Reveal as="article" className={`nominee-card ${isFeatured ? 'is-featured' : ''}`}>
       <div className="nominee-portrait">
@@ -11,9 +19,14 @@ export default function NomineeCard({ eyebrow, title, subtitle, image, isFeature
 
       <div className="nominee-caption">
         <div>
-          <span className="nominee-eyebrow">{eyebrow}</span>
+          {eyebrow && <span className="nominee-eyebrow">{eyebrow}</span>}
           <h3>{title}</h3>
-          <p>{subtitle}</p>
+          {subtitle && <p>{subtitle}</p>}
+          {classGroup && (
+            <span className="class-badge" data-class={classGroup}>
+              {classGroup}
+            </span>
+          )}
         </div>
       </div>
     </Reveal>

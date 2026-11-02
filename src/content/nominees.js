@@ -1,12 +1,14 @@
 import { registerBundledUrl } from './images';
+import { youtubeEmbedUrl } from './youtube';
 
 // Every graduate shown on the Graduates page, read from the student folders in
 // `src/graduates/<Student Name>/`. Each folder holds a `student.json`
 // (name, description, skills, projects) plus the images it refers to.
 //
 // To add a graduate, drop their exported folder into `src/graduates/`.
-// Optional `student.json` fields: `classGroup` (e.g. "IM01", used for the tabs on the
-// Graduates page), `linkedin`, `github` and `portfolio`.
+// Every `student.json` should have a `classGroup` of "IM01", "IM02" or "IM03" (shown as a tag
+// on the student's card and used for the tabs on the Graduates page).
+// Optional `student.json` fields: `linkedin`, `github` and `portfolio`.
 
 const studentFiles = import.meta.glob('../graduates/*/student.json', {
   eager: true,
@@ -31,21 +33,19 @@ const slugify = (text) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-function buildProject(folder, project) {
-  const media = [];
-  if (project.poster?.filename) {
-    media.push({ type: 'image', src: toPath(folder, project.poster.filename) });
-  }
-  if (project.videoUrl) media.push({ type: 'youtube', src: project.videoUrl });
-  for (const photo of project.photos ?? []) {
-    if (photo?.filename) media.push({ type: 'image', src: toPath(folder, photo.filename) });
-  }
+// Form answers like "None", "nil" or "-" mean the field was left empty.
+const isBlankAnswer = (text) => /^(none|nil|null|n\/?a|-*)$/i.test(String(text ?? '').trim());
 
+function buildProject(folder, project) {
   return {
     title: project.title || 'Untitled project',
     description: project.description ?? '',
-    collaborators: project.collaborators ?? [],
-    media,
+    collaborators: (project.collaborators ?? []).filter((name) => !isBlankAnswer(name)),
+    poster: project.poster?.filename ? toPath(folder, project.poster.filename) : '',
+    video: youtubeEmbedUrl(project.videoUrl),
+    photos: (project.photos ?? [])
+      .map((photo) => (photo?.filename ? toPath(folder, photo.filename) : ''))
+      .filter(Boolean),
   };
 }
 
@@ -68,11 +68,16 @@ export const nominees = Object.entries(studentFiles)
       portfolio: student.portfolio,
       projects,
       project: projects[0]?.title ?? '',
-      image: projects[0]?.media.find((item) => item.type === 'image')?.src ?? '',
+      image: projects[0]?.poster || projects[0]?.photos[0] || '',
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
 
-export const classGroups = [
-  ...new Set(nominees.map((nominee) => nominee.classGroup).filter(Boolean)),
-].sort();
+// Matches a collaborator's name to a graduate, ignoring case, punctuation and word order,
+// so "Lim En Xu, Jayson" and "Jayson Lim En Xu" are the same person.
+const nameKey = (name) => slugify(name).split('-').sort().join(' ');
+const nomineesByName = new Map(nominees.map((nominee) => [nameKey(nominee.name), nominee]));
+export const findNomineeByName = (name) => nomineesByName.get(nameKey(name));
+
+// The three classes, used for the filter tabs on the Graduates page.
+export const classGroups = ['IM01', 'IM02', 'IM03'];

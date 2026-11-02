@@ -1,10 +1,8 @@
-import MediaCarousel from '../components/MediaCarousel';
 import PageLink from '../components/PageLink';
 import Picture from '../components/Picture';
+import ProjectCard from '../components/ProjectCard';
 import Reveal from '../components/Reveal';
 import { nominees } from '../content/nominees';
-
-const padNumber = (number) => String(number).padStart(2, '0');
 
 // Shows one graduate, chosen by the id in the address (e.g. `#graduate/IM01-03`).
 export default function GraduatePage({ goToPage, param }) {
@@ -36,19 +34,17 @@ export default function GraduatePage({ goToPage, param }) {
     <main>
       <section className="graduate">
         <div className="section-wrap">
-          <PageLink to="graduates" goToPage={goToPage} className="graduate-back">
-            All graduates
-          </PageLink>
-
           <div className="graduate-profile">
             <Reveal className="graduate-portrait">
               <Picture src={nominee.image} alt={nominee.name} />
             </Reveal>
 
             <Reveal className="graduate-info">
-              <span className="eyebrow">
-                {nominee.classGroup || 'Class of 2027'}
-              </span>
+              {nominee.classGroup && (
+                <span className="class-badge" data-class={nominee.classGroup}>
+                  {nominee.classGroup}
+                </span>
+              )}
               <h1>{nominee.name}</h1>
               <p>{nominee.bio}</p>
               {nominee.skills.length > 0 && (
@@ -72,23 +68,18 @@ export default function GraduatePage({ goToPage, param }) {
             </Reveal>
           </div>
 
-          {nominee.projects.map((project, index) => (
-            <Reveal as="article" className="graduate-project" key={`${nominee.id}-${index}`}>
-              <MediaCarousel items={project.media} label={project.title} />
-              <div className="graduate-project-text">
-                <div>
-                  <span className="eyebrow">Project {padNumber(index + 1)}</span>
-                  <h2>{project.title}</h2>
-                </div>
-                <p>{project.description}</p>
-                {project.collaborators.length > 0 && (
-                  <p className="graduate-collaborators">
-                    With {project.collaborators.join(', ')}
-                  </p>
-                )}
-              </div>
-            </Reveal>
-          ))}
+          {nominee.projects.length > 0 && (
+            <section className="graduate-projects">
+              <Reveal as="h2" className="graduate-projects-heading">
+                Projects
+              </Reveal>
+              {nominee.projects.map((project, index) => (
+                <Reveal className="graduate-project" key={`${nominee.id}-${index}`}>
+                  <ProjectCard project={project} goToPage={goToPage} />
+                </Reveal>
+              ))}
+            </section>
+          )}
         </div>
       </section>
     </main>

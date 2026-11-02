@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
 import Curtain from './components/Curtain';
+import SaveTheDateDialog from './components/SaveTheDateDialog';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
 import EventPage from './pages/EventPage';
@@ -26,6 +27,8 @@ function getRouteFromUrl() {
 export default function App() {
   const [route, setRoute] = useState(getRouteFromUrl);
   const [isAnnouncementVisible, setIsAnnouncementVisible] = useState(true);
+  const [isSaveTheDateOpen, setIsSaveTheDateOpen] = useState(false);
+  const openSaveTheDate = () => setIsSaveTheDateOpen(true);
 
   useEffect(() => {
     function handleHashChange() {
@@ -54,11 +57,18 @@ export default function App() {
     <>
       <Curtain />
       {isAnnouncementVisible && (
-        <AnnouncementBar goToPage={goToPage} onDismiss={() => setIsAnnouncementVisible(false)} />
+        <AnnouncementBar
+          onSaveTheDate={openSaveTheDate}
+          onDismiss={() => setIsAnnouncementVisible(false)}
+        />
       )}
       <SiteHeader currentPage={highlightedPage} goToPage={goToPage} />
-      <CurrentPage goToPage={goToPage} param={route.param} />
+      <CurrentPage goToPage={goToPage} param={route.param} onSaveTheDate={openSaveTheDate} />
       <SiteFooter />
+      <SaveTheDateDialog
+        isOpen={isSaveTheDateOpen}
+        onClose={() => setIsSaveTheDateOpen(false)}
+      />
     </>
   );
 }

@@ -110,6 +110,7 @@ export default function GraduatesPage({ goToPage }) {
             {filters.map((filter) => (
               <button
                 key={filter}
+                data-class={filter === ALL ? undefined : filter}
                 role="tab"
                 aria-selected={filter === selectedFilter}
                 className={`class-tab ${filter === selectedFilter ? 'is-selected' : ''}`}
@@ -136,9 +137,8 @@ export default function GraduatesPage({ goToPage }) {
                   className="nominee-link"
                 >
                   <NomineeCard
-                    eyebrow={nominee.classGroup || 'Class of 2027'}
                     title={nominee.name}
-                    subtitle={nominee.project}
+                    classGroup={nominee.classGroup}
                     image={nominee.image}
                   />
                 </PageLink>

@@ -1,0 +1,47 @@
+{
+  "name": "Kwek Sin En",
+  "classGroup": "IM03",
+  "description": "Hi! I am Kwek Sin En and I have a strong passion for 3D modeling and design. I enjoy bringing ideas to life, from sculpting a character from scratch to building game environments in Unity. I enjoy turning concepts into something players can actually see, feel, and engage with. I focus on creating work that’s not just visually polished, but functional and intuitive. When I run into challenges, I break them down, research, and experiment until I find solutions. I care about making things that actually work, not just look good.",
+  "skills": [
+    "3D Modelling",
+    "Game Design"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "Pers - Human Version",
+      "description": "A Nautical Steampunk Companion Character designed for narrative gameplay.",
+      "collaborators": [
+        "None"
+      ],
+      "poster": {
+        "filename": "KwekSinEnPoster1.png"
+      },
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "photos": [
+        {
+          "filename": "KwekSinEnPhoto1_1.png"
+        },
+        {
+          "filename": "KwekSinEnPhoto1_2.png"
+        }
+      ]
+    },
+    {
+      "projectNumber": 2,
+      "title": "Numeris",
+      "description": "An immersive VR learning experience that transforms math from a passive exercise into an active adventure. ",
+      "collaborators": [
+        "Cheng Wei Cheng",
+        "Chui Yan Zhuo",
+        "Groben Tham Jingxun"
+      ],
+      "poster": {
+        "filename": "KwekSinEnPoster2.png"
+      },
+      "videoUrl": "nil",
+      "photos": []
+    }
+  ],
+  "exportErrors": []
+}

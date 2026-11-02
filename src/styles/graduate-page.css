@@ -3,72 +3,21 @@
   margin-top: 64px;
 }
 
-.graduate-project-text {
-  display: grid;
-  grid-template-columns: 0.8fr 1fr;
-  gap: 48px;
-  margin-top: 22px;
+.graduate-projects {
+  margin-top: 96px;
 }
 
-.graduate-project-text h2 {
-  margin: 10px 0 0;
-  font-family: var(--font-accent);
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.graduate-project-text p {
+.graduate-projects-heading {
   margin: 0;
-  color: var(--soft-text);
-  font-size: 15px;
-  line-height: 1.9;
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
-/* Photos and videos for one project */
-
-.media-carousel {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.media-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border: 1px solid rgba(215, 182, 109, 0.35);
-  background-color: var(--panel);
-  background-image: var(--hatch);
-}
-
-.media-track {
-  display: flex;
-  height: 100%;
-  transition: transform 0.7s var(--ease-out);
-}
-
-.media-slide {
-  position: relative;
-  flex: 0 0 100%;
-  min-width: 0;
-}
-
-.media-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: #000;
-  object-fit: contain;
-  border: 0;
-}
-
-.media-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
+.graduate-projects .graduate-project {
+  margin-top: 40px;
 }
 
 .graduate-missing {
@@ -79,25 +28,12 @@
   padding: 40px 0 80px;
 }
 
-.graduate-back {
-  display: inline-block;
-  color: var(--gold);
-  font-size: 13px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  transition: transform 0.2s;
-}
-
-.graduate-back:hover {
-  transform: translateX(-3px);
-}
-
 .graduate-profile {
   display: grid;
   grid-template-columns: 0.8fr 1fr;
   align-items: center;
   gap: 72px;
-  margin-top: 28px;
+  margin-top: 8px;
 }
 
 .graduate-portrait {
@@ -146,11 +82,6 @@
 }
 
 @media (max-width: 800px) {
-  .graduate-project-text {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
   .graduate-profile {
     gap: 40px;
   }
@@ -179,7 +110,15 @@
     font-size: 40px;
   }
 
-  .graduate-project {
-    margin-top: 44px;
+  .graduate-projects {
+    margin-top: 64px;
+  }
+
+  .graduate-projects-heading {
+    font-size: 34px;
+  }
+
+  .graduate-projects .graduate-project {
+    margin-top: 28px;
   }
 }
