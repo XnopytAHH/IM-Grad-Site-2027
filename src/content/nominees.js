@@ -6,8 +6,8 @@ import { youtubeEmbedUrl } from './youtube';
 // (name, description, skills, projects) plus the images it refers to.
 //
 // To add a graduate, drop their exported folder into `src/graduates/`.
-// Every `student.json` should have a `classGroup` of "IM01", "IM02" or "IM03" (shown as a tag
-// on the student's card and used for the tabs on the Graduates page).
+// Every `student.json` should have a `classGroup` of "IM01", "IM02", "IM03" or "Other" (shown as
+// a tag on the student's card and used for the tabs on the Graduates page).
 // Optional `student.json` fields: `linkedin`, `github` and `portfolio`.
 
 const studentFiles = import.meta.glob('../graduates/*/student.json', {

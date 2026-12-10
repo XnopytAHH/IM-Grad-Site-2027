@@ -8,7 +8,9 @@ import { images } from '../content/images';
 import { classGroups, nominees } from '../content/nominees';
 
 const ALL = 'All';
-const filters = [ALL, ...classGroups];
+// "Other" only gets a tab once someone has picked it.
+const hasOther = nominees.some((nominee) => nominee.classGroup === 'Other');
+const filters = [ALL, ...classGroups, ...(hasOther ? ['Other'] : [])];
 const LEAVE_DURATION_MS = 250;
 
 export default function GraduatesPage({ goToPage }) {

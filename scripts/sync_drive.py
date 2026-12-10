@@ -10,7 +10,7 @@ Setup (once):
     pip install -r scripts/requirements.txt
 
 Usage:
-    python scripts/sync_drive.py                 # download missing files
+    python scripts/sync_drive.py                 # new files + latest student.json
     python scripts/sync_drive.py --force         # overwrite existing files
     python scripts/sync_drive.py --duplicates keep
     python scripts/sync_drive.py --dry-run
@@ -19,6 +19,7 @@ The Drive folder must be shared as "Anyone with the link".
 """
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -54,6 +55,18 @@ def safe_name(name):
 
 def numbered(path, n):
     return path.with_name(f"{path.stem}({n}){path.suffix}")
+
+
+def keep_class(old_text, target):
+    """Keep a locally added classGroup when the new student.json has none."""
+    try:
+        old = json.loads(old_text).get("classGroup")
+        new = json.loads(target.read_text(encoding="utf-8"))
+    except ValueError:
+        return
+    if old and not new.get("classGroup"):
+        new["classGroup"] = old
+        target.write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def main():
@@ -94,7 +107,9 @@ def main():
                     continue
                 target = numbered(target, count)
 
-            if target.exists() and not args.force:
+            # student.json is always refreshed so edited answers (e.g. class) arrive.
+            is_info = target.name == "student.json"
+            if target.exists() and not args.force and not is_info:
                 skipped += 1
                 continue
 
@@ -103,8 +118,11 @@ def main():
             if args.dry_run:
                 continue
             folder.mkdir(parents=True, exist_ok=True)
+            old_text = target.read_text(encoding="utf-8") if is_info and target.exists() else None
             if gdown.download(id=item.id, output=str(target), quiet=True):
                 downloaded += 1
+                if old_text:
+                    keep_class(old_text, target)
             else:
                 failed += 1
                 print(f"  FAILED: {target.name}", file=sys.stderr)

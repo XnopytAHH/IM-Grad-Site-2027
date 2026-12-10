@@ -4,6 +4,7 @@ import Picture from '../../components/Picture';
 import { images } from '../../content/images';
 import { heroPreviewJudges } from '../../content/judges';
 import { siteInfo } from '../../content/siteInfo';
+import Countdown from '../../Countdown';
 
 const SLIDE_COUNT = 2;
 
@@ -55,6 +56,8 @@ export default function HeroSection({ goToPage }) {
                 </span>
               </div>
             </div>
+
+            <Countdown />
 
             <div className="hero-buttons">
               <PageLink to="event" goToPage={goToPage} className="button button-gold">

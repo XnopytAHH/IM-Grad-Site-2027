@@ -1,0 +1,27 @@
+{
+  "name": "Vonce Chew",
+  "classGroup": "IM02",
+  "description": "I love to 3D Model and Program, and I love reading and singing, playing the guitar, and the keyboard!",
+  "skills": [
+    "Programming",
+    "3D Modelling"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "Zaria",
+      "description": "Rogue-like Turn Based Card Game.",
+      "collaborators": [
+        "Andrew Burke",
+        "Jared Lee",
+        "Conan Lim"
+      ],
+      "poster": {
+        "filename": "VonceChewPoster1.png"
+      },
+      "videoUrl": "https://youtu.be/yz7IIxic0LE",
+      "photos": []
+    }
+  ],
+  "exportErrors": []
+}

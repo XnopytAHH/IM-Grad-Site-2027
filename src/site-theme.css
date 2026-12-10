@@ -1,0 +1,445 @@
+/* IM Grad Show 2027 — "Hall of Fame" theme
+   Matches the marketing posters + mood board: red curtains, stage spotlights,
+   gold foil titles, glowing script, marquee bulbs, film strips, admit-one ticket.
+   Replaces site-updates.css: remove that import and use this file instead
+   (it still works if both are imported, as long as this one comes last).
+
+   Setup:
+   1. index.html — replace the Google Fonts <link> with:
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Big+Shoulders+Display:wght@700..900&family=Pinyon+Script&display=swap">
+   2. Put this file in src/ and import it AFTER the existing CSS import in main.jsx:
+      import './site-theme.css'
+   3. Optional: add <Countdown /> (Countdown.jsx) to the hero, under the date/venue.
+*/
+
+/* ---------- Tokens ---------- */
+:root {
+  --font-heading: "Big Shoulders Display", "Arial Narrow", sans-serif; /* poster "GRADUATION SHOW" */
+  --font-script: "Pinyon Script", cursive;                             /* poster "Graduation / Showcase" */
+  --font-accent: "Archivo", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+
+  --ink: #0f090b;
+  --panel: #1a1013;
+  --wine: #4a0d14;
+  --gold: #d9b46a;
+  --gold-bright: #f3dc9b;
+  --gold-deep: #9a7432;
+  --cream: #f6eedf;
+  --glow: #fff3d6;
+  --hatch: none;
+
+  --foil: linear-gradient(180deg, #fbe9b0 0%, #e2c27a 40%, #b58a3e 55%, #e8cc85 75%, #f6e2a4 100%);
+  --spotlight: radial-gradient(ellipse 34% 95% at 50% -12%, rgba(255, 230, 170, .17), transparent 72%);
+  --frame: 0 0 0 1px #e9cf8a, 0 0 0 7px #1b0c10, 0 0 0 8px var(--gold-deep);
+  --bulb: radial-gradient(circle, #fffbe6 0 1.8px, #ffd77a 2.8px, rgba(255, 200, 90, .4) 4.2px, transparent 6px);
+  --star: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ---------- Type ---------- */
+.hero-title,
+.chair-message h2,
+.featured-heading h2,
+.page-intro h1,
+.graduate-info h1,
+.graduate-missing h1,
+.event-block h2,
+.judge-panel h2 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  line-height: .9;
+  color: var(--cream);
+}
+
+/* Accent word in each heading = glowing script, like the curtain poster */
+.hero-title em,
+.chair-message h2 em,
+.featured-heading h2 em,
+.page-intro h1 em,
+.graduate-info h1 em {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.22em;
+  line-height: .8;
+  color: var(--glow);
+  -webkit-text-fill-color: var(--glow);
+  text-shadow: 0 0 6px rgba(255, 214, 140, .7), 0 0 24px rgba(255, 190, 90, .4);
+  padding: 0 .06em;
+}
+
+.chair-message h2 { font-size: 60px; }
+.featured-heading h2,
+.page-intro h1 { font-size: 68px; }
+.page-intro h1 { margin-bottom: 26px; }
+.graduate-info h1,
+.graduate-missing h1 { font-size: 60px; }
+.event-block h2,
+.judge-panel h2 { font-size: 30px; color: var(--gold); margin-bottom: 16px; }
+
+/* Labels + buttons: condensed caps */
+.eyebrow,
+.site-header nav a,
+.hero-detail-label,
+.nominee-eyebrow,
+.event-list dt,
+.button,
+.class-tab,
+.back-to-top,
+.countdown-label {
+  font-stretch: 78%;
+  font-weight: 600;
+}
+
+/* ---------- Announcement bar: cinema marquee ---------- */
+.announcement-bar {
+  background: linear-gradient(180deg, #5c0e17, #3d080e);
+  color: var(--cream);
+  border-bottom: 0;
+  min-height: 34px;
+  padding-bottom: 6px;
+}
+.announcement-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: var(--bulb) center / 16px 8px repeat-x;
+}
+.announcement-link { color: var(--gold-bright); }
+.announcement-icon { display: none; }
+
+/* ---------- Header ---------- */
+.site-header { background: var(--ink); border-bottom: 1px solid rgba(217, 180, 106, .35); }
+.site-logo-mark { background: var(--foil); color: #2a0a0f; border: 0; font-weight: 700; }
+.site-logo-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 21px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.site-header nav a.is-current::after {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  clip-path: var(--star);
+  bottom: -15px;
+  left: calc(50% - 4.5px);
+}
+
+/* ---------- Buttons ---------- */
+.button { border-radius: 2px; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; padding: 13px 20px; }
+.button-gold { background: var(--foil); color: #2a0a0f; box-shadow: none; transition: filter .2s; }
+.button-gold:hover { background: var(--foil); filter: brightness(1.08); }
+.button-outline { border-color: var(--gold); color: var(--gold); }
+.button-outline:hover { background: rgba(217, 180, 106, .12); }
+
+/* ---------- Hero: the stage ---------- */
+.hero {
+  background:
+    radial-gradient(ellipse 42% 70% at 30% -5%, rgba(255, 228, 165, .16), transparent 70%),
+    radial-gradient(ellipse 48% 70% at 74% 55%, rgba(123, 63, 196, .42), transparent 72%),
+    linear-gradient(180deg, #1b0710 0%, #12060c 60%, #0b0508 100%);
+}
+
+/* Side drapes (tied back) */
+.hero::before {
+  content: "";
+  display: block;
+  opacity: 1;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 30%, rgba(0, 0, 0, .45)) left top / var(--drape) 100% no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 30%, rgba(0, 0, 0, .45)) right top / var(--drape) 100% no-repeat,
+    repeating-linear-gradient(90deg, #5e0a13 0, #a3172a 22px, #7a0f1c 40px, #3f060c 54px, #5e0a13 64px) left top / var(--drape) 100% no-repeat,
+    repeating-linear-gradient(90deg, #5e0a13 0, #a3172a 22px, #7a0f1c 40px, #3f060c 54px, #5e0a13 64px) right top / var(--drape) 100% no-repeat;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100C92 18 70 40 46 58C40 63 38 66 40 70C52 82 62 92 70 100H0Z'/%3E%3C/svg%3E") left top / var(--drape) 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0H0C8 18 30 40 54 58C60 63 62 66 60 70C48 82 38 92 30 100H100Z'/%3E%3C/svg%3E") right top / var(--drape) 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100C92 18 70 40 46 58C40 63 38 66 40 70C52 82 62 92 70 100H0Z'/%3E%3C/svg%3E") left top / var(--drape) 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0H0C8 18 30 40 54 58C60 63 62 66 60 70C48 82 38 92 30 100H100Z'/%3E%3C/svg%3E") right top / var(--drape) 100% no-repeat;
+}
+.hero { --drape: clamp(48px, 9vw, 150px); }
+
+/* Swagged valance with gold trim */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: clamp(34px, 4.4vw, 58px);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232e0408'/%3E%3Cstop offset='1' stop-color='%23941424'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H200V24Q150 64 100 24Q50 64 0 24Z' fill='url(%23g)'/%3E%3Cpath d='M0 24Q50 64 100 24Q150 64 200 24' fill='none' stroke='%23d9b46a' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left top / 220px 100% repeat-x;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .55));
+}
+
+.hero-slide { padding-top: max(110px, 8vw); }
+.hero .eyebrow { color: var(--gold); font-size: 13px; letter-spacing: .2em; }
+
+/* Gold-foil title (poster 1) */
+.hero-title {
+  font-weight: 900;
+  font-size: clamp(64px, 6.4vw, 92px);
+  line-height: .88;
+  margin: 20px 0 26px;
+  background: var(--foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .35));
+}
+.hero-title em { font-size: 1.12em; }
+.hero-description { color: var(--cream); }
+
+/* Bigger date + venue */
+.hero-details { gap: 18px 40px; margin-bottom: 26px; }
+.hero-detail { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--cream); gap: 0; }
+.hero-detail-text { gap: 6px; }
+.hero-detail-label { font-size: 13px; letter-spacing: .18em; }
+.hero-detail-icon { display: none; }
+
+/* Key visual in a marquee-bulb frame */
+.hero-visual-frame {
+  border: 0;
+  overflow: visible;
+  background: #140b0e;
+  box-shadow: 0 0 0 1px var(--gold-deep), 0 0 0 18px #1d0c11, 0 0 0 19px var(--gold);
+}
+.hero-visual-frame::before {
+  display: block;
+  inset: -18px;
+  pointer-events: none;
+  background:
+    var(--bulb) left top / 18px 18px space no-repeat,
+    var(--bulb) left bottom / 18px 18px space no-repeat,
+    var(--bulb) left top / 18px 18px no-repeat space,
+    var(--bulb) right top / 18px 18px no-repeat space;
+  animation: bulbs 2.4s ease-in-out infinite alternate;
+}
+.hero-visual-frame::after { display: none; }
+.hero-visual { margin: 18px; width: min(100% - 36px, 440px); }
+@keyframes bulbs { to { filter: brightness(1.35) saturate(1.2); } }
+
+/* Walk-of-Fame star badge */
+.hero-badge {
+  display: flex;
+  width: 124px;
+  height: 124px;
+  left: -46px;
+  bottom: -40px;
+  border: 0;
+  border-radius: 0;
+  background: var(--foil);
+  clip-path: var(--star);
+  box-shadow: none;
+  transform: rotate(-12deg);
+  padding-top: 18px;
+  gap: 0;
+}
+.hero-badge span { color: #4a2a0c; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+.hero-badge strong { font-family: var(--font-script); font-style: normal; font-weight: 400; color: #4a0d14; font-size: 32px; line-height: 1.05; }
+
+/* Countdown (optional Countdown.jsx) */
+.countdown { display: flex; gap: 8px; margin: 0 0 28px; }
+.countdown-unit {
+  min-width: 66px;
+  padding: 10px 8px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: rgba(10, 4, 6, .55);
+  border: 1px solid rgba(217, 180, 106, .45);
+}
+.countdown-value { font: 800 36px/1 var(--font-heading); color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+.countdown-label { font-family: var(--font-body); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft-text); }
+
+/* Second slide (judges) — hide its small label */
+.hero-slide + .hero-slide .eyebrow { display: none; }
+
+/* ---------- Chair message: Hall of Fame portrait ---------- */
+.chair-message .eyebrow { display: none; }
+.chair-quote { padding-left: 0; }
+.chair-quote::before { display: none; }
+.chair-quote p { color: #cfc4b6; }
+.chair-author-name { color: var(--gold); font-weight: 600; }
+.chair-author-role s { display: none; }
+.chair-portrait { position: relative; }
+.chair-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -120px 0 auto;
+  height: 320px;
+  background: radial-gradient(ellipse 45% 50% at 50% 50%, rgba(255, 228, 165, .14), transparent 100%);
+  pointer-events: none;
+}
+.chair-portrait-frame { border: 0; box-shadow: var(--frame); }
+
+/* ---------- Featured nominees: purple stage ---------- */
+.featured-nominees {
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 0%, rgba(123, 63, 196, .38), transparent 72%),
+    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(140, 17, 32, .35), transparent 70%),
+    #0e0710;
+}
+.featured-heading .eyebrow { display: none; }
+
+/* Nominee portraits as film strips */
+.nominee-portrait { border: 0; background-color: #0b0708; }
+.nominee-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 6px, #eadfc8 6px 13px, transparent 13px 20px) 5px 0 / 6px 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 6px, #eadfc8 6px 13px, transparent 13px 20px) calc(100% - 5px) 0 / 6px 100% no-repeat,
+    linear-gradient(#0b0708, #0b0708) left / 16px 100% no-repeat,
+    linear-gradient(#0b0708, #0b0708) right / 16px 100% no-repeat;
+}
+.nominee-caption h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.featured-slot .nominee-caption h3 { font-size: 24px; }
+.nominee-grid .nominee-caption h3 { font-size: 20px; }
+.nominee-caption p { color: #bfb2a3; }
+
+/* ---------- Nominees page ---------- */
+.graduates-hero { background: var(--spotlight), var(--ink); }
+.class-photo { border: 0; box-shadow: var(--frame); }
+.class-photo::before { display: none; }
+.class-photo-caption span:first-child { font-family: var(--font-script); font-style: normal; font-size: 26px; color: var(--glow); }
+.class-tabs { border-radius: 2px; border-color: var(--gold); }
+.class-tab { border-radius: 2px; }
+.class-tab.is-selected { background: var(--foil); color: #2a0a0f; }
+
+/* ---------- Judges page ---------- */
+.judges-hero { background: var(--spotlight), var(--ink); }
+.judges-hero::before { display: none; }
+.judge-grid { gap: 36px; }
+.judge-card { border: 0; background: #1d0c11; box-shadow: var(--frame); }
+.judge-info { background: linear-gradient(180deg, #f1d995, #d2ab5e); border-top: 0; text-align: center; }
+.judge-info h3 { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: 19px; color: #2a0a0f; }
+.judge-info p { color: #4a3216; }
+
+/* ---------- Event page ---------- */
+.event-hero { background: var(--spotlight), var(--ink); }
+
+/* Key details as an admit-one ticket */
+.event-key-details {
+  position: relative;
+  gap: 0;
+  border: 0;
+  padding-left: 70px;
+  background: linear-gradient(180deg, #6e131e, #4a0b13);
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 14px, #000 14.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 14px, #000 14.5px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 14px, #000 14.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 14px, #000 14.5px) right / 51% 100% no-repeat;
+}
+.event-key-details::before {
+  content: "Admit One";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 70px;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border-left: 2px dashed rgba(217, 180, 106, .55);
+  font: 800 16px/1 var(--font-heading);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.event-key-detail { background: transparent; padding: 26px 22px; }
+.event-key-detail + .event-key-detail { box-shadow: inset 1px 0 0 rgba(217, 180, 106, .28); }
+.event-key-detail strong {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-size: 24px;
+  line-height: 1.05;
+  color: var(--cream);
+}
+
+.event-body { background: var(--spotlight), var(--wine); }
+.event-programme-time { font: 800 20px/1.2 var(--font-heading); letter-spacing: .04em; color: var(--gold); }
+.event-programme strong { font-family: var(--font-body); font-weight: 600; color: var(--cream); }
+.event-programme small,
+.event-list dd { color: #d8c9b8; }
+.event-photo,
+.event-map { border: 0; box-shadow: var(--frame); }
+
+/* ---------- Footer: "The End" ---------- */
+.site-footer { background: var(--ink); border-top: 1px solid rgba(217, 180, 106, .35); }
+.footer-top { flex-direction: column; align-items: center; gap: 18px; padding-top: 44px; padding-bottom: 28px; }
+.footer-top::before {
+  content: "The End";
+  font-family: var(--font-script);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--glow);
+  text-shadow: 0 0 6px rgba(255, 214, 140, .7), 0 0 24px rgba(255, 190, 90, .4);
+}
+.back-to-top { border-radius: 2px; border-color: var(--gold); }
+.footer-wordmark { display: none; }
+
+/* ---------- Smaller screens ---------- */
+@media (width <= 800px) {
+  .hero { --drape: 4.5vw; }
+  .hero-title { font-size: clamp(52px, 8vw, 64px); }
+  .hero-badge { width: 100px; height: 100px; left: -30px; bottom: -30px; padding-top: 14px; }
+  .hero-badge strong { font-size: 26px; }
+  .event-key-details { padding-left: 56px; }
+  .event-key-details::before { width: 56px; font-size: 17px; }
+  .event-key-detail:nth-child(3) { box-shadow: none; }
+}
+
+@media (width <= 560px) {
+  .announcement-bar { padding: 5px 30px 13px; line-height: 1.35; }
+  .hero-slide { padding-top: 64px; }
+  .hero-title { font-size: 56px; margin: 14px 0 20px; }
+  .hero-visual { width: min(79vw - 36px, 300px); }
+  .hero-detail { font-size: 17px; }
+  .countdown-unit { min-width: 0; flex: 1; }
+  .countdown-value { font-size: 30px; }
+  .chair-message h2 { font-size: 48px; }
+  .featured-heading h2,
+  .page-intro h1,
+  .graduate-info h1,
+  .graduate-missing h1 { font-size: 52px; }
+  .event-key-detail { padding: 20px 16px; }
+  .event-key-detail strong { font-size: 20px; }
+  .footer-top::before { font-size: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual-frame::before { animation: none; }
+}

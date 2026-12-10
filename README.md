@@ -11,23 +11,54 @@ npm run dev
 
 Build for production with `npm run build`. Tidy up the code formatting with `npm run format`.
 
+## Update student info
+
+Student submissions live in a shared Google Drive folder (shared as "Anyone with the link"). `scripts/sync_drive.py` downloads each student's folder (`student.json` plus photos) into `src/graduates/<Student Name>/`, where `src/content/nominees.js` picks them up.
+
+One-time setup (needs Python):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r scripts/requirements.txt
+```
+
+Each time you want the latest submissions:
+
+```powershell
+.venv\Scripts\activate
+python scripts/sync_drive.py
+```
+
+| Command                                          | What it does                                                                        |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `python scripts/sync_drive.py`                   | Download new files and refresh every `student.json`                                 |
+| `python scripts/sync_drive.py --dry-run`         | List what would be downloaded, without downloading                                  |
+| `python scripts/sync_drive.py --force`           | Re-download everything, overwriting local copies (use after a student edits a file) |
+| `python scripts/sync_drive.py --duplicates keep` | Keep same-named files as `name(1).jpg`, `name(2).jpg` instead of skipping them      |
+| `python scripts/sync_drive.py --folder-id <id>`  | Sync from a different Drive folder                                                  |
+
+The class (IM01, IM02, IM03 or Other) comes from the form. `scripts/export_students.gs` is the Apps Script that writes the Drive folders: paste it into the response sheet's script editor and run `exportAllStudents()` before syncing.
+
+Files deleted in Drive are not deleted locally; remove those folders from `src/graduates/` by hand. If a new student doesn't show up while `npm run dev` is running, restart it. Commit `src/graduates/` and push to publish the changes.
+
 ## Deploy to GitHub Pages
 
 Pushing to `main` builds and deploys the site via `.github/workflows/deploy.yml`. One-time setup: in the repo go to **Settings → Pages** and set **Source** to **GitHub Actions**. The site will be at `https://xnopytahh.github.io/IM-Grad-Site-2027/`.
 
 ## Where to change things
 
-| I want to change…                              | Edit this                          |
-| ---------------------------------------------- | ---------------------------------- |
-| Show name, date, venue, footer text            | `src/content/siteInfo.js`          |
-| The Course Chair's message                     | `src/content/chairMessage.js`      |
-| Event page (programme, directions, hours)      | `src/content/eventDetails.js`      |
-| Graduates (names, projects, classes/tabs)      | `src/content/nominees.js`          |
-| Photos (hero, chair, class, graduates, judges) | `public/images/` (see its README)  |
-| Projects in the home page "Nominees" carousel  | `src/content/featuredProjects.js`  |
-| Judges and judging panels                      | `src/content/judges.js`            |
-| Colours and fonts                              | top of `src/styles/base.css`       |
-| How a section looks                            | the matching file in `src/styles/` |
+| I want to change…                              | Edit this                                    |
+| ---------------------------------------------- | -------------------------------------------- |
+| Show name, date, venue, footer text            | `src/content/siteInfo.js`                    |
+| The Course Chair's message                     | `src/content/chairMessage.js`                |
+| Event page (programme, directions, hours)      | `src/content/eventDetails.js`                |
+| Graduates (names, projects, classes/tabs)      | `src/graduates/` (see "Update student info") |
+| Photos (hero, chair, class, graduates, judges) | `public/images/` (see its README)            |
+| Projects in the home page "Nominees" carousel  | `src/content/featuredProjects.js`            |
+| Judges and judging panels                      | `src/content/judges.js`                      |
+| Colours and fonts                              | top of `src/styles/base.css`                 |
+| How a section looks                            | the matching file in `src/styles/`           |
 
 Text in `[square brackets]` is placeholder copy from the design, ready to be replaced.
 

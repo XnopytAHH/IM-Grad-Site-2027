@@ -1,0 +1,27 @@
+{
+  "name": "Jared Lee Zhengyu",
+  "classGroup": "IM02",
+  "description": "I am an Immersive Media student at Ngee Ann Polytechnic with a passion for 3D modelling and game design. I enjoy bringing creative ideas to life through 3D assets, interactive experiences, and visual storytelling. I am always eager to explore new techniques, refine my skills, and take on new challenges. Through my projects, I aim to create engaging experiences that combine creativity, functionality, and attention to detail.",
+  "skills": [
+    "3D Modelling",
+    "Game Design"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "Zaria",
+      "description": "Zaria is a medieval fantasy roguelike deck builder that combines strategic card-based combat with real-time parrying mechanics. Explore procedurally generated dungeons, outsmart enemies by reading their intentions, build powerful card combinations, and overcome increasingly challenging encounters. Every run brings new challenges, making each journey unique.",
+      "collaborators": [
+        "Andrew Burke",
+        "Vonce Chew",
+        "Conan Lim"
+      ],
+      "poster": {
+        "filename": "JaredLeeZhengyuPoster1.png"
+      },
+      "videoUrl": "https://youtu.be/yz7IIxic0LE",
+      "photos": []
+    }
+  ],
+  "exportErrors": []
+}
