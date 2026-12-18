@@ -15,7 +15,11 @@ export default function ChairMessage() {
         </h2>
 
         <blockquote className="chair-quote">
-          <p>{chairMessage.message}</p>
+          <p>
+            <strong>{chairMessage.greeting}</strong>
+            <br />
+            {chairMessage.message}
+          </p>
           <footer>
             <span className="chair-author-name">— {chairMessage.authorName}</span>
             <span className="chair-author-role">
