@@ -1,0 +1,72 @@
+{
+  "name": "Emilie Tee Jing Hui",
+  "classGroup": "IM01",
+  "description": "Really excited to be graduating because that means I have time to do my own projects where I don't need to write any reports or give any presentations on it. Love doing gamedev work, school work not so much. \nMy full portfolio is on emilieteejinghui.framer.website ^^",
+  "skills": [
+    "Design/Illustration",
+    "3D Modelling"
+  ],
+  "projects": [
+    {
+      "projectNumber": 1,
+      "title": "Crash Scene Investigators",
+      "description": "Crash Scene Investigators is an investigation game where you are hired to investigate incidents related to car crashes to atone for your sins of being distracted and crossing the road. This game was made for children and intends to encourage them to practice Road Safety.\nMy involvement for this game was drawing the poster (banner) for this project, the creation of our group's logo, the office and evidence's 3d models, the texturing of the said models, the creation of the character and the sprites for \"Big Boss\" the Grim Reaper, as well as the development of the Companion App on Figma.",
+      "collaborators": [
+        "Lim En Xu Jayson",
+        "Hazel Wang Sim Yee"
+      ],
+      "poster": {
+        "filename": "EmilieTeeJingHuiPoster1.png"
+      },
+      "videoUrl": "https://youtu.be/ft7ILbk0Whc?si=n-D_TlpV0kcJ_BFa",
+      "photos": [
+        {
+          "filename": "EmilieTeeJingHuiPhoto1_1.jpg"
+        },
+        {
+          "filename": "EmilieTeeJingHuiPhoto1_2.jpg"
+        }
+      ]
+    },
+    {
+      "projectNumber": 2,
+      "title": "Forest Farers",
+      "description": "Forest Farers is an Virtual Reality (VR) edutainment game meant for children around the age of 6 - 12. The game consists of gameplay that covers the basic survival skills such as fishing, setting up a campfire, grilling fish, and pitching a tent.\n\nMy involvement included 3D modelling and texturing all of the assets for the VR Game, creating the bear mascot for the game, making the poster illustration for the game as part of advertisement material, creating the User Interface elements and guide for the scout's notebook in the VR game.",
+      "collaborators": [
+        "Lim En Xu Jayson",
+        "Andre Lim Zhe Kai",
+        "Katriel Wong Shu Ning"
+      ],
+      "poster": {
+        "filename": "EmilieTeeJingHuiPoster2.png"
+      },
+      "videoUrl": "https://youtu.be/NERDXeTBU3I?si=XATk_32z9kXPgwxH",
+      "photos": [
+        {
+          "filename": "EmilieTeeJingHuiPhoto2_1.png"
+        }
+      ]
+    },
+    {
+      "projectNumber": 3,
+      "title": "Ronopoly GO! Concept Art",
+      "description": "This was a commissioned work that I did outside of school, the whole project is about an in-development monopoly-like roblox game. I was paid to help create the concept art for a 3d modeller to reference.",
+      "collaborators": [
+        "None"
+      ],
+      "poster": {
+        "filename": "EmilieTeeJingHuiPoster3.png"
+      },
+      "videoUrl": "",
+      "photos": [
+        {
+          "filename": "EmilieTeeJingHuiPhoto3_1.png"
+        },
+        {
+          "filename": "EmilieTeeJingHuiPhoto3_2.png"
+        }
+      ]
+    }
+  ],
+  "exportErrors": []
+}
